@@ -149,3 +149,11 @@ npm audit
 ```
 
 `npm test` runs the local engine, i18n, voice-policy, and request-validation tests. Authentication, deployed RLS behavior, room authorization, and two-device audio require a configured external project and have not been integration-tested.
+## Web (Cloudflare Pages)
+
+The web version is served at https://mafiashadows.pages.dev from Cloudflare Pages, built from this repository on every push.
+
+- Cloudflare Pages project: framework preset **Vite**, build command `npm run build`, output directory `dist`, production branch `claude/fullscreen-ui-rules`. Node comes from `.node-version`.
+- The public Supabase settings come from `.env.production` (the URL and anon key are public; never add a server secret there). Environment variables set in Cloudflare override them.
+- Supabase Edge Function secret `ALLOWED_ORIGINS` must list `https://mafiashadows.pages.dev` next to `https://localhost` (the Android app), or the game, voice and Facebook functions refuse the site.
+- Supabase Authentication > URL Configuration: add `https://mafiashadows.pages.dev` and `https://mafiashadows.pages.dev/**` to the redirect URLs so sign-up, password reset and Facebook sign-in return to the site.
