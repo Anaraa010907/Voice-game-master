@@ -1,7 +1,7 @@
 import { t } from './lang.ts';
 
-export type GameType = 'mafia' | 'monopoly';
-export type GameCategory = 'card' | 'board';
+export type GameType = 'mafia' | 'whoami';
+export type GameCategory = 'card';
 
 export type GameInfo = {
   type: GameType;
@@ -32,17 +32,18 @@ export const GAMES: Record<GameType, GameInfo> = {
     defaultRoomName: t('Блэкуотерын шөнө', 'Blackwater Night'),
     allowBots: false,
   },
-  monopoly: {
-    type: 'monopoly',
-    category: 'board',
-    title: t('Монгол Монополь', 'Mongol Monopoly'),
-    tagline: t('Аймаг, хот, байгалийн газруудыг худалдаж аваад гэр бааз барь.', 'Buy provinces, cities and natural wonders, and build ger camps.'),
-    players: t('2–6 тоглогч', '2–6 players'),
-    duration: t('30–60 мин', '30–60 min'),
-    minPlayers: 2,
-    sizes: [2, 3, 4, 5, 6],
-    defaultSize: 4,
-    defaultRoomName: t('Талын наймаа', 'Steppe Trade'),
-    allowBots: true,
+  whoami: {
+    type: 'whoami',
+    category: 'card',
+    title: t('Би хэн бэ', 'Who Am I'),
+    tagline: t('Бусад нь таны нууц дүрийг харна, та л харахгүй. Тийм/үгүй асуултаар тааж ол.', 'Everyone sees your secret identity except you. Find it with yes/no questions.'),
+    players: t('3–10 тоглогч', '3–10 players'),
+    duration: t('10–20 мин', '10–20 min'),
+    minPlayers: 3,
+    sizes: [3, 4, 5, 6, 7, 8, 9, 10],
+    defaultSize: 6,
+    defaultRoomName: t('Хэн бэ би?', 'Guess Who I Am'),
+    /** Bots cannot hear voice questions, so Who Am I is for people only. */
+    allowBots: false,
   },
 };

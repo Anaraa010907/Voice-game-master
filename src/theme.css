@@ -124,7 +124,6 @@
 .viewport .game-frame .game-modal,
 .viewport .game-frame .game-private-panel,
 .viewport .game-frame .results-player,
-.viewport .game-frame .mono-side,
 .viewport .game-frame .setting-list,
 .viewport .game-frame .account-panel {
   border: 1px solid var(--gold-line);
@@ -684,29 +683,6 @@
   color: var(--gold);
 }
 
-/* ================= Mongol Monopoly ================= */
-
-.viewport .game-frame .voice-scope > .mono {
-  background: linear-gradient(90deg, rgba(8, 5, 4, .35), rgba(8, 5, 4, .55)),
-    var(--bg-ger, none) center / cover no-repeat,
-    radial-gradient(ellipse at 85% 80%, rgba(230, 140, 60, .28), transparent 35%),
-    radial-gradient(ellipse at 20% 10%, rgba(160, 60, 40, .25), transparent 45%),
-    linear-gradient(180deg, #1c120e 0%, #140d0b 60%, #0b0807 100%);
-}
-
-.viewport .game-frame .mono-side {
-  padding: 10px 12px;
-}
-
-.viewport .game-frame .mono-board {
-  border-color: #e3c27f;
-}
-
-.viewport .game-frame .mono-player {
-  border-color: rgba(210, 176, 115, .22);
-  background: linear-gradient(180deg, rgba(22, 23, 30, .92), rgba(11, 12, 17, .94));
-}
-
 /* ================= Profile ================= */
 
 .viewport .game-frame .profile-identity-row {
@@ -738,7 +714,7 @@
   gap: 12px;
 }
 .viewport .game-frame .profile-showcase {
-  /* Colours come from the worn title's rank (.metal-* and --sc-bg below); plain gold without one. */
+  /* Plain gold colours (see .showcase-plain). */
   position: relative;
   isolation: isolate;
   min-width: 0;
@@ -764,162 +740,15 @@
   inset: 0;
   background: radial-gradient(circle at 50% 36%, var(--m-glow), transparent 58%);
 }
-.showcase-game-mafia .showcase-decor .sc-backdrop {
-  background:
-    radial-gradient(circle at 50% 36%, var(--m-glow), transparent 58%),
-    radial-gradient(circle at 78% 12%, color-mix(in srgb, var(--m-hi) 30%, transparent) 0 5%, transparent 6%),
-    linear-gradient(0deg, color-mix(in srgb, var(--m-lo) 55%, #000) 0 6%, transparent 6%),
-    repeating-linear-gradient(105deg, transparent 0 22px, rgba(255, 255, 255, .025) 22px 23px);
-}
-.showcase-game-mafia .showcase-decor .sc-backdrop::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 26%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--m-lo) 70%, #000), #05060a);
-  opacity: .9;
-  clip-path: polygon(0 52%, 8% 52%, 8% 30%, 15% 30%, 15% 48%, 22% 48%, 22% 12%, 26% 12%, 26% 4%, 29% 4%, 29% 12%, 33% 12%, 33% 44%, 41% 44%, 41% 26%, 49% 26%, 49% 50%, 56% 50%, 56% 18%, 63% 18%, 63% 38%, 70% 38%, 70% 8%, 73% 0, 76% 8%, 76% 42%, 84% 42%, 84% 24%, 91% 24%, 91% 46%, 100% 46%, 100% 100%, 0 100%);
-}
-.showcase-game-monopoly .showcase-decor .sc-backdrop {
-  background:
-    radial-gradient(circle at 50% 36%, var(--m-glow), transparent 58%),
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--m-mid) 9%, transparent) 0 1px, transparent 1px 26px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--m-mid) 9%, transparent) 0 1px, transparent 1px 26px);
-}
-.showcase-game-monopoly .showcase-decor .sc-backdrop::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background:
-    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--m-mid) 35%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--m-lo) 60%, #000), #05060a);
-  opacity: .85;
-  clip-path: polygon(0 60%, 6% 60%, 6% 40%, 12% 40%, 12% 58%, 18% 58%, 18% 22%, 21% 14%, 24% 22%, 24% 50%, 31% 50%, 31% 30%, 38% 30%, 38% 56%, 44% 56%, 44% 6%, 47% 0, 50% 6%, 50% 46%, 57% 46%, 57% 26%, 64% 26%, 64% 52%, 70% 52%, 70% 16%, 74% 16%, 74% 44%, 81% 44%, 81% 34%, 88% 34%, 88% 56%, 100% 56%, 100% 100%, 0 100%);
-}
-/* Rank 5+: slow light rays turning behind the avatar. */
-.showcase-decor .sc-rays {
-  left: 50%;
-  top: 38%;
-  width: 170%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: conic-gradient(from 0deg, transparent 0 7%, color-mix(in srgb, var(--m-hi) 14%, transparent) 9% 12%, transparent 14% 32%, color-mix(in srgb, var(--m-hi) 11%, transparent) 34% 37%, transparent 39% 57%, color-mix(in srgb, var(--m-hi) 14%, transparent) 59% 62%, transparent 64% 82%, color-mix(in srgb, var(--m-hi) 11%, transparent) 84% 87%, transparent 89%);
-  animation: frame-spin 36s linear infinite;
-}
-/* Rank 3+: ornamental metal corners. */
-.showcase-decor .sc-corner {
-  width: 30px;
-  height: 30px;
-  border: 2px solid var(--m-hi);
-  filter: drop-shadow(0 0 4px var(--m-glow));
-  opacity: .9;
-}
-.showcase-decor .sc-corner::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: linear-gradient(135deg, var(--m-hi), var(--m-mid));
-  transform: rotate(45deg);
-}
-.showcase-decor .sc-tl { left: 7px; top: 7px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
-.showcase-decor .sc-tr { right: 7px; top: 7px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
-.showcase-decor .sc-bl { left: 7px; bottom: 7px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
-.showcase-decor .sc-br { right: 7px; bottom: 7px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
-.showcase-decor .sc-tl::after { left: 8px; top: 8px; }
-.showcase-decor .sc-tr::after { right: 8px; top: 8px; }
-.showcase-decor .sc-bl::after { left: 8px; bottom: 8px; }
-.showcase-decor .sc-br::after { right: 8px; bottom: 8px; }
-.showcase-tier-7 .showcase-decor .sc-corner, .showcase-tier-8 .showcase-decor .sc-corner, .showcase-tier-9 .showcase-decor .sc-corner { width: 40px; height: 40px; border-width: 3px; }
-/* Rank 7+: sparks drift up through the panel; at the top rank they are embers. */
-.showcase-decor .sc-spark {
-  left: var(--x);
-  bottom: -6px;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: var(--m-hi);
-  box-shadow: 0 0 6px 1px var(--m-glow);
-  opacity: 0;
-  animation: sc-drift var(--t) ease-in var(--d) infinite;
-}
-@keyframes sc-drift {
-  0% { transform: translate(0, 0); opacity: 0; }
-  15% { opacity: .95; }
-  60% { transform: translate(8px, -55cqh); opacity: .7; }
-  100% { transform: translate(-6px, -105cqh); opacity: 0; }
-}
-.showcase-tier-9 .showcase-decor .sc-spark { background: #ffd27a; box-shadow: 0 0 7px 2px rgba(255, 110, 20, .8); animation-duration: calc(var(--t) * .7); }
-/* Top rank: the frame itself flows like fire, and the bottom of the panel burns. */
-.viewport .game-frame .profile-showcase.showcase-tier-9 {
-  background:
-    linear-gradient(180deg, var(--sc-bg, #16151c), #07080c 92%) padding-box,
-    linear-gradient(90deg, #fff1c4, #ffb347, #ff5e3a, #c04cff, #ffb347, #fff1c4) border-box;
-  background-size: 100% 100%, 300% 100%;
-  animation: sc-flow 4s linear infinite;
-}
-@keyframes sc-flow { to { background-position: 0 0, 300% 0; } }
-.showcase-tier-9 .showcase-decor .sc-backdrop { box-shadow: inset 0 -40px 50px -20px rgba(255, 90, 20, .45); }
 .profile-showcase.showcase-plain { --m-hi: #fff1cf; --m-mid: #d8b066; --m-lo: #6e4a17; --m-glow: rgba(226, 192, 132, .3); }
-.metal-iron.profile-showcase { --sc-bg: #1a1c21; }
-.metal-bronze.profile-showcase { --sc-bg: #24170f; }
-.metal-silver.profile-showcase { --sc-bg: #141c27; }
-.metal-gold.profile-showcase { --sc-bg: #241b0c; }
-.metal-emerald.profile-showcase { --sc-bg: #0d241a; }
-.metal-sapphire.profile-showcase { --sc-bg: #0c1630; }
-.metal-ruby.profile-showcase { --sc-bg: #2a0b12; }
-.metal-amethyst.profile-showcase { --sc-bg: #1f0d33; }
-.metal-legend.profile-showcase { --sc-bg: #2a0d0a; }
-/* The worn rank title: its emblem, with the name small underneath. */
-.viewport .game-frame .showcase-title {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.viewport .game-frame .showcase-title .showcase-crest { width: var(--crest, clamp(64px, 20svh, 128px)); filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .7)) drop-shadow(0 0 12px var(--m-glow)); }
-.viewport .game-frame .showcase-title-name {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: transparent;
-  background: linear-gradient(180deg, #fff, var(--m-hi) 35%, var(--m-mid) 75%, var(--m-lo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .9));
-}
 @media (prefers-reduced-motion: reduce) {
-  .showcase-decor *, .viewport .game-frame .profile-showcase.showcase-tier-9 { animation: none !important; }
+  .showcase-decor * { animation: none !important; }
 }
 .viewport .game-frame .profile-showcase { --av: clamp(76px, 25svh, 180px); }
 .viewport .game-frame .profile-showcase .account-avatar { width: var(--av); height: var(--av); margin: 14px; font-size: calc(var(--av) * .36); }
 .viewport .game-frame .profile-showcase .account-avatar.has-frame { margin: calc(var(--av) * .2); border-color: transparent; }
 .viewport .game-frame .profile-showcase .account-avatar:has(> .is-painted) { margin: calc(var(--av) * .42) 0 calc(var(--av) * .37); }
 .viewport .game-frame .profile-showcase .title-badge { max-width: 100%; }
-.viewport .game-frame .profile-title-empty {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 14px;
-  border: 1px dashed rgba(226, 192, 132, .5);
-  border-radius: 999px;
-  background: rgba(10, 11, 16, .6);
-  color: #cbb48a;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
 .viewport .game-frame .profile-main { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 9px; }
 .viewport .game-frame .profile-main .profile-identity-row { display: flex; align-items: center; min-height: 118px; padding: 12px 16px; }
 .viewport .game-frame .profile-main .profile-identity { flex: 1; min-width: 0; }
@@ -935,10 +764,6 @@
   .viewport .game-frame .profile-showcase { gap: 9px; padding: 6px 6px 12px; }
   .viewport .game-frame .profile-showcase .title-badge.is-hero { --tb-h: 34px; --tb-font: 13.5px; --tb-pad: 15px; --tb-notch: 11px; }
   .viewport .game-frame .profile-showcase { --av: clamp(70px, 22svh, 150px); gap: 4px; padding: 8px 18px 10px; }
-  .viewport .game-frame .showcase-title .showcase-crest { --crest: clamp(52px, 16svh, 100px); }
-  .viewport .game-frame .showcase-title-name { font-size: 11px; }
-  .showcase-decor .sc-corner { width: 22px; height: 22px; }
-  .showcase-tier-7 .showcase-decor .sc-corner, .showcase-tier-8 .showcase-decor .sc-corner, .showcase-tier-9 .showcase-decor .sc-corner { width: 28px; height: 28px; }
   .viewport .game-frame .profile-main { gap: 7px; }
   .viewport .game-frame .profile-main .profile-identity-row { padding: 9px 12px; }
   .viewport .game-frame .profile-main .profile-footer .secondary-button { height: 27px; padding: 0 8px; font-size: 9px; }
@@ -1053,28 +878,6 @@
   border-color: var(--gold);
   background: linear-gradient(180deg, #3a2c1a, #1c150d);
   color: var(--gold-bright);
-}
-
-/* Let the ger show through the Monopoly side panel. */
-.viewport .game-frame .mono-side {
-  background: linear-gradient(180deg, rgba(14, 10, 9, .74), rgba(9, 7, 6, .84));
-  backdrop-filter: blur(4px);
-}
-
-.viewport .game-frame .mono-side {
-  background: linear-gradient(180deg, rgba(14, 10, 9, .52), rgba(9, 7, 6, .66));
-  backdrop-filter: blur(2px);
-}
-
-.viewport .game-frame .mono-player {
-  background: linear-gradient(180deg, rgba(20, 16, 14, .86), rgba(10, 8, 8, .9));
-}
-
-/* Taller screens float the voice dock over the side panel's top edge; keep the header below it. */
-@media (min-height: 501px) and (min-width: 561px) {
-  .viewport .game-frame .mono-side {
-    padding-top: 52px;
-  }
 }
 
 /* Role screen: shade the left so the heading reads over the city; the card art already says it's secret. */
@@ -1393,20 +1196,11 @@
     linear-gradient(180deg, #160a0e, #08070b);
 }
 
-.viewport .game-frame:has(.voice-scope > .mono) {
-  background: linear-gradient(90deg, rgba(8, 5, 4, .35), rgba(8, 5, 4, .55)),
-    var(--bg-ger, none) center / cover no-repeat,
-    radial-gradient(ellipse at 85% 80%, rgba(230, 140, 60, .28), transparent 35%),
-    radial-gradient(ellipse at 20% 10%, rgba(160, 60, 40, .25), transparent 45%),
-    linear-gradient(180deg, #1c120e 0%, #140d0b 60%, #0b0807 100%);
-}
-
 .viewport .game-frame:is(.screen-menu, .screen-hub, .screen-browse, .screen-join-room, .screen-roles, .screen-create-room, .screen-settings, .screen-profile, .screen-auth, .screen-lobby) > :is(.menu-screen, .inner-screen),
 .viewport .game-frame .voice-scope > .lobby-screen,
 .viewport .game-frame:has(.core-game) .core-game,
 .viewport .game-frame:has(.role-reveal-screen) .role-reveal-screen,
-.viewport .game-frame:has(.game-results-screen) .game-results-screen,
-.viewport .game-frame:has(.voice-scope > .mono) .voice-scope > .mono {
+.viewport .game-frame:has(.game-results-screen) .game-results-screen {
   background: transparent;
 }
 
@@ -1906,402 +1700,6 @@
   }
 }
 
-/* ================= Monopoly: wide board, avatar tokens, chat-style feed ================= */
-
-/* The board takes most of the screen and stretches sideways, so tiles get roomier and the
-   centre has space for the running feed. The side panel keeps just what it needs. */
-.viewport .game-frame .mono {
-  grid-template-columns: minmax(0, 1.75fr) minmax(250px, 1fr);
-  gap: 10px;
-  padding: 4px 10px 8px;
-}
-
-.viewport .game-frame .mono-board {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  padding: 4px;
-  gap: 2px;
-}
-
-.viewport .game-frame .mono-tile-name {
-  font-family: 'Barlow Condensed', 'DM Sans', sans-serif;
-  font-size: clamp(9px, 2.5vh, 12.5px);
-  font-weight: 600;
-  letter-spacing: .2px;
-}
-
-.viewport .game-frame .mono-tile-price {
-  font-size: clamp(7px, 1.9vh, 10px);
-}
-
-/* Left and right columns are wide and short: band on the inner edge, text in one block. */
-.viewport .game-frame :is(.is-left, .is-right) .mono-tile-name {
-  font-size: clamp(9px, 2.8vh, 14px);
-}
-
-.viewport .game-frame .mono-tile.is-left,
-.viewport .game-frame .mono-tile.is-right {
-  flex-direction: row;
-}
-
-.viewport .game-frame .mono-tile.is-left .mono-tile-band,
-.viewport .game-frame .mono-tile.is-right .mono-tile-band {
-  flex: 0 0 7px;
-  max-height: none;
-  min-height: 0;
-  height: auto;
-}
-
-.viewport .game-frame .mono-tile.is-left .mono-tile-band {
-  order: 2;
-}
-
-.viewport .game-frame .mono-tile.is-left .mono-tile-body,
-.viewport .game-frame .mono-tile.is-right .mono-tile-body {
-  flex: 1 1 auto;
-}
-
-/* Pieces: profile pictures (or initials), ringed in the player's colour, overlapping when several
-   share a tile. They sit on the tile's inner edge, half over the board centre, so the tile's name
-   stays readable and the pieces read as standing on the track. */
-.viewport .game-frame .mono-tile.has-tokens {
-  z-index: 4;
-  overflow: visible;
-}
-
-.viewport .game-frame .mono-tokens {
-  --size: clamp(16px, 5.2vh, 36px);
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  gap: 0;
-  pointer-events: none;
-}
-
-.viewport .game-frame .is-bottom > .mono-tokens { top: calc(var(--size) * -.68); left: 0; right: 0; }
-.viewport .game-frame .is-top > .mono-tokens { bottom: calc(var(--size) * -.68); left: 0; right: 0; }
-.viewport .game-frame .is-left > .mono-tokens { right: calc(var(--size) * -.68); top: 50%; transform: translateY(-50%); }
-.viewport .game-frame .is-right > .mono-tokens { left: calc(var(--size) * -.68); top: 50%; transform: translateY(-50%); flex-direction: row-reverse; }
-.viewport .game-frame .is-corner > .mono-tokens { left: 0; right: 0; bottom: 3px; }
-
-.viewport .game-frame .mono-token {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--size);
-  height: var(--size);
-  border: 2px solid var(--owner, #d2b073);
-  border-radius: 50%;
-  background-size: cover;
-  background-position: center;
-  color: #fff;
-  font-size: calc(var(--size) * .45);
-  font-weight: 800;
-  box-shadow: 0 2px 6px #000d;
-}
-
-.viewport .game-frame .mono-token + .mono-token {
-  margin-left: calc(var(--size) * -.4);
-}
-
-.viewport .game-frame .is-right .mono-token + .mono-token {
-  margin-left: 0;
-  margin-right: calc(var(--size) * -.4);
-}
-
-.viewport .game-frame .mono-token.is-turn {
-  z-index: 1;
-  width: calc(var(--size) * 1.18);
-  height: calc(var(--size) * 1.18);
-  border-color: #f1d79a;
-  outline: none;
-  box-shadow: 0 0 0 2px #0b0e14, 0 0 12px 3px #f1d79acc, 0 3px 8px #000d;
-}
-
-/* Centre: small dice on top, then the feed fills the rest. */
-.viewport .game-frame .mono-center {
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 6px;
-  padding: 18px 22px 16px;
-}
-
-.viewport .game-frame .mono-brand.is-watermark {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  place-content: center;
-  opacity: .1;
-  pointer-events: none;
-}
-
-.viewport .game-frame .mono-brand.is-watermark b {
-  font-size: clamp(30px, 11vh, 64px);
-}
-
-.viewport .game-frame .mono-brand.is-watermark span {
-  font-size: clamp(14px, 5vh, 28px);
-}
-
-.viewport .game-frame .mono-center-top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px 10px;
-}
-
-.viewport .game-frame .mono-dice-tray {
-  gap: 6px;
-  padding: 4px 10px;
-}
-
-.viewport .game-frame .mono-dice {
-  gap: 6px;
-}
-
-.viewport .game-frame .mono-die {
-  width: clamp(18px, 6vh, 30px);
-  height: clamp(18px, 6vh, 30px);
-  padding: 3px;
-  gap: 1px;
-}
-
-.viewport .game-frame .mono-dice-total {
-  font-size: clamp(14px, 4.2vh, 21px);
-}
-
-.viewport .game-frame .mono-roll-button {
-  min-height: 32px;
-  padding: 0 16px;
-  font-size: 13px;
-}
-
-.viewport .game-frame .mono-center-turn {
-  font-size: clamp(10px, 2.8vh, 13px);
-}
-
-.viewport .game-frame .mono-center > .mono-card {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  padding: 3px 9px;
-}
-
-.viewport .game-frame .mono-feed {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 0;
-  margin: 0;
-  padding: 6px 8px;
-  overflow-y: auto;
-  list-style: none;
-  border: 1px solid #d2b07333;
-  border-radius: 10px;
-  background: rgba(4, 10, 8, .62);
-  scrollbar-width: thin;
-  scrollbar-color: #d2b07355 transparent;
-  overscroll-behavior: contain;
-}
-
-.viewport .game-frame .mono-feed li {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  max-width: 100%;
-  color: #ddd5c6;
-  font-size: clamp(10px, 2.9vh, 13px);
-  line-height: 1.3;
-}
-
-.viewport .game-frame .mono-feed li .avatar {
-  flex: none;
-  width: clamp(16px, 5vh, 22px);
-  height: clamp(16px, 5vh, 22px);
-  font-size: 9px;
-}
-
-.viewport .game-frame .mono-feed .mono-feed-text {
-  min-width: 0;
-  padding: 3px 9px;
-  border-radius: 11px 11px 11px 3px;
-  background: rgba(255, 255, 255, .07);
-  overflow-wrap: anywhere;
-}
-
-.viewport .game-frame .mono-feed li b {
-  color: #f1d79a;
-  font-weight: 700;
-}
-
-.viewport .game-frame .mono-feed li.is-mine {
-  flex-direction: row-reverse;
-  align-self: flex-end;
-}
-
-.viewport .game-frame .mono-feed li.is-mine .mono-feed-text {
-  border-radius: 11px 11px 3px 11px;
-  background: rgba(120, 88, 38, .45);
-}
-
-.viewport .game-frame .mono-feed li.is-system,
-.viewport .game-frame .mono-feed li.is-turn-line {
-  align-self: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.viewport .game-frame .mono-feed li.is-system .mono-feed-text {
-  background: transparent;
-  color: #9fb3ac;
-  font-size: .92em;
-}
-
-.viewport .game-frame .mono-feed li.is-turn-line .mono-feed-text {
-  padding: 1px 10px;
-  border: 1px solid #d2b07344;
-  background: rgba(210, 176, 115, .1);
-  color: #d8c18d;
-  font-size: .85em;
-  letter-spacing: .3px;
-}
-
-.viewport .game-frame .mono-feed li.is-latest .mono-feed-text {
-  box-shadow: 0 0 0 1px #f1d79a88;
-}
-
-/* The side panel: a little tighter so the board can grow. */
-.viewport .game-frame .mono-side {
-  padding: 8px 10px;
-}
-
-@media (orientation: portrait), (max-width: 620px) {
-  .viewport .game-frame .mono {
-    grid-template-columns: 1fr;
-  }
-
-  .viewport .game-frame .mono-board {
-    height: auto;
-    aspect-ratio: 1.45;
-  }
-}
-
-/* ---------- Monopoly: each player's deeds in their own clear colour ---------- */
-
-.viewport .game-frame .mono-tile.owned {
-  border-color: var(--owner);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--owner) 42%, #1d222c), color-mix(in srgb, var(--owner) 24%, #131720));
-  box-shadow: inset 0 0 0 1px var(--owner), inset 0 -4px 0 var(--owner);
-}
-
-.viewport .game-frame .mono-tile.owned .mono-tile-price {
-  color: #fff;
-  font-weight: 700;
-  text-shadow: 0 1px 2px #000;
-}
-
-.viewport .game-frame .mono-tile.owned.is-mortgaged {
-  opacity: .55;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 6px, rgba(0, 0, 0, .35) 6px 9px),
-    linear-gradient(170deg, color-mix(in srgb, var(--owner) 30%, #1d222c), #131720);
-}
-
-.viewport .game-frame .mono-player {
-  border-left: 4px solid var(--owner, rgba(210, 176, 115, .22));
-}
-
-.viewport .game-frame .mono-player .avatar {
-  box-shadow: 0 0 0 2px var(--owner, transparent);
-}
-
-.viewport .game-frame .mono-side-head b small {
-  color: #a68f6c;
-  font-size: .7em;
-  letter-spacing: .5px;
-}
-
-/* Typed amounts (auction bid, trade cash). */
-.viewport .game-frame .mono-amount-row {
-  display: flex;
-  gap: 6px;
-  margin: 0;
-}
-
-.viewport .game-frame .mono-amount-row label {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid #d2b07366;
-  border-radius: 10px;
-  background: #0b0908;
-  color: #9fe0b2;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 18px;
-}
-
-.viewport .game-frame .mono-amount-row input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  outline: none;
-}
-
-.viewport .game-frame .mono-amount-row input::placeholder {
-  color: #6f675d;
-  font-size: 14px;
-}
-
-.viewport .game-frame .mono-turn .mono-amount-row .primary-button {
-  width: auto;
-  min-height: 36px;
-  padding: 0 14px;
-}
-
-.viewport .game-frame .mono-amount-problem {
-  color: #f0a3a3;
-}
-
-/* Board-game lobby: round limit picker. */
-.viewport .game-frame .rules-rounds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.viewport .game-frame .rules-rounds button {
-  height: 28px;
-  padding: 0 11px;
-  border: 1px solid #ffffff22;
-  border-radius: 14px;
-  background: #15110e;
-  color: #e7ddcc;
-  font-size: 12px;
-}
-
-.viewport .game-frame .rules-rounds button.is-picked {
-  border-color: #f1d79a;
-  background: linear-gradient(160deg, #3a2d19, #1b1510);
-  color: #f1d79a;
-}
-
 /* ---------- Admin panel, feedback, bans and the menu announcement ---------- */
 
 .viewport .game-frame:is(.screen-admin, .screen-feedback) {
@@ -2467,8 +1865,6 @@
   border-radius: 8px;
   background: rgba(12, 14, 20, .82);
 }
-
-.feedback-card.is-open { border-left-color: var(--crimson); }
 .feedback-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .feedback-card header small { color: #8f8a8e; font-size: 9.5px; }
 .feedback-card header .chip:last-child { margin-left: auto; }
@@ -2763,9 +2159,6 @@
 .title-badge.is-lg { --tb-h: 30px; --tb-pad: 15px; --tb-font: 13px; --tb-notch: 10px; --tb-edge: 2px; gap: 8px; }
 .title-badge.is-hero { --tb-h: 40px; --tb-pad: 20px; --tb-font: 16.5px; --tb-notch: 14px; --tb-edge: 2px; gap: 10px; filter: drop-shadow(0 0 9px var(--tb-glow)) drop-shadow(0 4px 10px rgba(0, 0, 0, .6)); }
 .title-badge.is-hero .tb-emblem { box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .5), 0 0 10px var(--tb-glow); }
-/* Rank titles carry their emblem picture, a little taller than the plaque. */
-.title-badge.has-crest { padding-left: 2px; }
-.title-badge .tb-crest { flex: none; width: calc(var(--tb-h) * 1.45); margin: calc(var(--tb-h) * -.25) -2px calc(var(--tb-h) * -.2) calc(var(--tb-h) * -.3); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8)); }
 
 .title-tier-legend { --tb-bg1: #3d1352; --tb-bg2: #1b0712; --tb-glow: rgba(255, 160, 60, .65); }
 .title-tier-legend::before {
@@ -2778,16 +2171,13 @@
 .title-tier-detective { --tb-hi: #f6f9ff; --tb-mid: #aebccd; --tb-lo: #4d5a6b; --tb-bg1: #12253f; --tb-bg2: #070d18; --tb-glow: rgba(120, 170, 255, .45); }
 .title-tier-shadow { --tb-hi: #f1e8ff; --tb-mid: #a993cc; --tb-lo: #4a3a63; --tb-bg1: #221636; --tb-bg2: #0b0712; --tb-glow: rgba(165, 120, 235, .45); }
 @media (prefers-reduced-motion: reduce) { .title-badge::before, .title-badge::after { animation: none; } }
-.viewport .game-frame :is(.player-card.is-tappable, .mono-player.is-tappable) { cursor: pointer; }
-.viewport .game-frame .mono-player.is-tappable:active, .viewport .game-frame .player-card.is-tappable:active { filter: brightness(1.15); }
+.viewport .game-frame :is(.player-card.is-tappable) { cursor: pointer; }
+.viewport .game-frame .player-card.is-tappable:active { filter: brightness(1.15); }
 .game-player-card.is-locked { cursor: pointer; }
 .viewport .game-frame .menu-nav .menu-nav-shop { border-color: rgba(255, 209, 102, .55); color: #ffe7a8; }
 
 .profile-shop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; }
 .viewport .game-frame .profile-shop-row .text-button { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; letter-spacing: .8px; color: var(--gold); }
-
-.mono-waiting-wrap { display: grid; gap: 8px; }
-.viewport .game-frame .mono-offturn-trade { justify-self: start; min-height: 30px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; }
 
 .feedback-card .feedback-target { margin: 0; color: #ffb3ba; font-size: 11px; }
 .feedback-card .feedback-target svg { vertical-align: -2px; }
@@ -2812,7 +2202,7 @@
 .pcard-name { min-width: 0; display: grid; gap: 3px; }
 .viewport .game-frame .pcard-name h2 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 22px; line-height: 1.1; overflow-wrap: anywhere; }
 .pcard-name h2 small { padding: 1px 6px; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--gold); font-family: inherit; font-size: 9px; letter-spacing: 1px; }
-.pcard-rank { display: inline-flex; align-items: center; gap: 4px; color: #a9a29a; font-size: 10.5px; }
+.pcard-bot-note { display: inline-flex; align-items: center; gap: 4px; color: #a9a29a; font-size: 10.5px; }
 .pcard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .pcard-stats span { display: grid; justify-items: center; gap: 1px; padding: 7px 4px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 8px; background: rgba(8, 10, 15, .6); color: #9d968f; font-size: 9.5px; }
 .pcard-stats b { color: #f4ead7; font-family: var(--display); font-size: 18px; }
@@ -2825,6 +2215,9 @@
 .pcard-subhead { display: flex; align-items: center; gap: 8px; padding-right: 30px; }
 .pcard-subhead b { flex: 1; color: #f1e8da; font-size: 14px; }
 .viewport .game-frame .pcard-subhead .icon-button { width: 28px; height: 28px; min-height: 0; }
+/* The close and back buttons stay small but take a 44 px tap. */
+.viewport .game-frame .pcard-subhead .icon-button { position: relative; }
+.viewport .game-frame :is(.pcard-close, .pcard-subhead .icon-button)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 
 .gift-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .viewport .game-frame .gift-grid button {
@@ -3015,7 +2408,7 @@
   84% { filter: drop-shadow(0 -2px 5px rgba(255, 90, 10, .8)); }
 }
 /* In tight rows (lobby seats, game cards, board rows) the painted frame is drawn smaller so it stays inside the row. */
-.viewport .game-frame :is(.player-card, .mono-player, .game-player-card, .results-player) .avatar-frame.is-painted { inset: -24%; }
+.viewport .game-frame :is(.player-card, .game-player-card, .results-player) .avatar-frame.is-painted { inset: -24%; }
 
 /* ---------- Frame motion: every frame moves in its own way ----------
  * Particles are <i class="fx fx-KIND"> inside .avatar-frame (see FRAME_FX in Avatar.tsx). The frame box
@@ -3247,7 +2640,7 @@
 @keyframes fx-glint { 0%, 20% { transform: translateX(-200%) skewX(-20deg); } 64%, 100% { transform: translateX(900%) skewX(-20deg); } }
 
 /* Tight rows show fewer particles; reduced motion shows none. */
-.viewport .game-frame :is(.player-card, .mono-player, .game-player-card, .results-player, .friend-row) .avatar .avatar-frame > i.fx:nth-of-type(n+6) { display: none; }
+.viewport .game-frame :is(.player-card, .game-player-card, .results-player, .friend-row) .avatar .avatar-frame > i.fx:nth-of-type(n+6) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .avatar .avatar-frame > i.fx { display: none; }
   .avatar-frame, .avatar-frame::before, .avatar-frame::after { animation: none !important; }
@@ -3289,15 +2682,18 @@
 .plate-fire-dragon::after { background-image: linear-gradient(105deg, transparent 40%, rgba(255, 140, 60, .2) 50%, transparent 60%); animation-duration: 3.8s; }
 :is(.plate-casino, .plate-don-office)::after { background-image: linear-gradient(105deg, transparent 40%, rgba(255, 214, 140, .18) 50%, transparent 60%); }
 .plate-neon-alley::after { background-image: linear-gradient(105deg, transparent 40%, rgba(255, 90, 200, .16) 50%, transparent 60%); }
-.viewport .game-frame .has-nameplate :is(.player-name, .game-player-copy b, .mono-player-copy b, .pcard-name h2) { text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
+.viewport .game-frame .has-nameplate :is(.player-name, .game-player-copy b, .pcard-name h2) { text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
 /* Whatever sits on the bright right side (status, money, votes) gets a dark pill so it stays readable. */
-.viewport .game-frame .has-nameplate :is(.player-status, .mono-player-money, .player-vote-count, .player-vote-status) {
+.viewport .game-frame .has-nameplate :is(.player-status, .player-vote-count, .player-vote-status) {
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(8, 9, 14, .8);
   box-shadow: 0 0 10px rgba(8, 9, 14, .6);
 }
 .viewport .game-frame .has-nameplate .game-player-target { filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 3px #000); }
+/* A lobby seat's status pill stays slim, so a short name beside it is not cut ("ХҮЛЭЭЖ БАЙНА" on a 206 px seat). */
+.viewport .game-frame .lobby-screen .player-grid .compact-card.has-nameplate { column-gap: 6px; }
+.viewport .game-frame .lobby-screen .player-grid .compact-card.has-nameplate > .player-status { padding: 2px 5px; letter-spacing: .3px; white-space: nowrap; }
 .viewport .game-frame .profile-identity-row.has-nameplate::before { background-position: 0 0, right 40%; }
 
 .viewport .game-frame .plate-preview {
@@ -3582,237 +2978,6 @@
 .viewport .game-frame .plate-preview { position: relative; }
 .viewport .game-frame .gift-border-preview { position: relative; background: rgba(12, 14, 20, .9); border-radius: 8px; }
 
-/* ================= Ranked play ================= */
-
-/* Metal of each rank (see RANK_METALS): emblems, chips, the rank card and the title plaques. */
-.metal-iron { --m-hi: #eef1f5; --m-mid: #959ca7; --m-lo: #3c424b; --m-glow: rgba(190, 200, 215, .35); }
-.metal-bronze { --m-hi: #ffe0bd; --m-mid: #c98a4f; --m-lo: #5e3416; --m-glow: rgba(214, 140, 80, .45); }
-.metal-silver { --m-hi: #ffffff; --m-mid: #bcc6d3; --m-lo: #56606d; --m-glow: rgba(200, 220, 255, .45); }
-.metal-gold { --m-hi: #fff4c8; --m-mid: #e5b65a; --m-lo: #7a5016; --m-glow: rgba(255, 200, 90, .5); }
-.metal-emerald { --m-hi: #dcffec; --m-mid: #45c78a; --m-lo: #0d5a39; --m-glow: rgba(80, 220, 150, .45); }
-.metal-sapphire { --m-hi: #e1eeff; --m-mid: #5b95ff; --m-lo: #14307a; --m-glow: rgba(90, 150, 255, .5); }
-.metal-ruby { --m-hi: #ffdbe0; --m-mid: #f0566d; --m-lo: #6d0d1f; --m-glow: rgba(255, 80, 110, .5); }
-.metal-amethyst { --m-hi: #f3e2ff; --m-mid: #b878ff; --m-lo: #4a1680; --m-glow: rgba(190, 120, 255, .55); }
-.metal-legend { --m-hi: #fff6d2; --m-mid: #ffb347; --m-lo: #8a3a10; --m-glow: rgba(255, 140, 50, .65); }
-
-.title-metal-iron { --tb-hi: #f1f3f6; --tb-mid: #9aa1ab; --tb-lo: #40464f; --tb-bg1: #262a31; --tb-bg2: #0e1013; --tb-glow: rgba(190, 200, 215, .3); }
-.title-metal-bronze { --tb-hi: #ffe2c2; --tb-mid: #cd8e52; --tb-lo: #5e3416; --tb-bg1: #3a2214; --tb-bg2: #140a05; --tb-glow: rgba(214, 140, 80, .45); }
-.title-metal-silver { --tb-hi: #f6f9ff; --tb-mid: #aebccd; --tb-lo: #4d5a6b; --tb-bg1: #12253f; --tb-bg2: #070d18; --tb-glow: rgba(120, 170, 255, .45); }
-.title-metal-gold { --tb-hi: #fff4cf; --tb-mid: #e3b660; --tb-lo: #8a5a1c; --tb-bg1: #2a1d0c; --tb-bg2: #120c05; --tb-glow: rgba(255, 196, 90, .5); }
-.title-metal-emerald { --tb-bg1: #0f3d2c; --tb-bg2: #04140e; --tb-glow: rgba(90, 210, 150, .45); }
-.title-metal-sapphire { --tb-hi: #eef5ff; --tb-mid: #8fb5ff; --tb-lo: #2a4a9a; --tb-bg1: #102457; --tb-bg2: #040a1c; --tb-glow: rgba(90, 150, 255, .55); }
-.title-metal-ruby { --tb-bg1: #4d0e16; --tb-bg2: #1a0508; --tb-glow: rgba(230, 70, 80, .55); }
-.title-metal-amethyst { --tb-hi: #f6ebff; --tb-mid: #c79bff; --tb-lo: #5a2596; --tb-bg1: #2f1250; --tb-bg2: #0e0419; --tb-glow: rgba(190, 120, 255, .55); }
-.title-metal-legend { --tb-bg1: #3d1352; --tb-bg2: #1b0712; --tb-glow: rgba(255, 160, 60, .65); }
-.title-metal-legend::before {
-  background: linear-gradient(90deg, #fff1c4, #ffb347, #ff5e3a, #c04cff, #ffb347, #fff1c4) 0 0 / 300% 100%;
-  animation: tb-flow 3.5s linear infinite;
-}
-
-/* The drawn emblem: light rays turn slowly, the top rank burns, a gleam crosses the shield. */
-.rank-crest { display: block; width: 48px; height: auto; aspect-ratio: 156 / 160; overflow: visible; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55)) drop-shadow(0 0 6px var(--m-glow, transparent)); }
-img.rank-crest { aspect-ratio: 1; object-fit: contain; }
-.rank-crest .em-rays { transform-box: fill-box; transform-origin: center; animation: frame-spin 26s linear infinite; }
-.rank-crest .em-flames { transform-box: fill-box; transform-origin: 50% 70%; animation: em-burn 1.6s ease-in-out infinite; }
-@keyframes em-burn { 0%, 100% { transform: scale(1, 1); opacity: .85; } 35% { transform: scale(1.04, 1.09); opacity: 1; } 65% { transform: scale(.98, 1.04); opacity: .9; } }
-.rank-crest .em-shine { animation: em-shine 5s ease-in-out infinite; }
-@keyframes em-shine { 0%, 55% { transform: skewX(-18deg) translateX(0); } 85%, 100% { transform: skewX(-18deg) translateX(190px); } }
-@media (prefers-reduced-motion: reduce) { .rank-crest * { animation: none !important; } }
-
-/* Rank chip: emblem, game, rank and points, with a thin progress line. */
-.rank-chip {
-  position: relative;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px 7px 6px;
-  border: 1px solid color-mix(in srgb, var(--m-mid) 55%, transparent);
-  border-radius: 12px;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--m-lo) 35%, #0d0f15), rgba(10, 11, 16, .92) 70%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, .5), 0 0 12px color-mix(in srgb, var(--m-glow) 60%, transparent);
-  color: #f2ead9;
-  text-align: left;
-  font: inherit;
-}
-button.rank-chip { cursor: pointer; }
-button.rank-chip:active { filter: brightness(1.15); }
-.rank-chip .rank-chip-emblem { width: 38px; }
-.rank-chip-copy { min-width: 0; display: grid; line-height: 1.15; }
-.rank-chip-copy small { color: #9b948f; font-size: 8.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.rank-chip-copy b { overflow: hidden; color: var(--m-hi); font-family: var(--display); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
-.rank-chip-copy i { color: #a9a29a; font-size: 10px; font-style: normal; }
-.rank-chip-bar { position: absolute; left: 52px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; }
-.rank-chip-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--m-lo), var(--m-hi)); }
-
-.viewport .game-frame .profile-ranks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.viewport .game-frame .pcard-ranks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
-.viewport .game-frame .pcard-ranks .rank-chip { padding: 3px 10px 5px 4px; gap: 6px; }
-.viewport .game-frame .pcard-ranks .rank-chip-emblem { width: 28px; }
-.viewport .game-frame .pcard-ranks .rank-chip-copy b { font-size: 12.5px; }
-.viewport .game-frame .pcard-ranks .rank-chip-copy small { font-size: 7.5px; }
-.viewport .game-frame .pcard-ranks .rank-chip-bar { left: 40px; }
-
-/* Ranked badge on room rows and in the lobby; the ranked switch when creating a room. */
-.ranked-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-right: 7px;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 196, 90, .6);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(110, 70, 12, .7), rgba(50, 30, 6, .8));
-  color: #ffd98a;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.viewport .game-frame .browse-room.is-ranked { border-color: rgba(255, 196, 90, .45); box-shadow: inset 3px 0 0 #e5b65a; }
-.viewport .game-frame .ranked-setting b { display: inline-flex; align-items: center; gap: 6px; }
-.viewport .game-frame .ranked-setting.is-on { border-color: rgba(255, 196, 90, .6); background: linear-gradient(110deg, rgba(90, 58, 10, .45), rgba(12, 13, 18, .9)); }
-.viewport .game-frame .ranked-setting.is-on b { color: #ffd98a; }
-.viewport .game-frame .private-setting.is-disabled { opacity: .55; }
-.rules-ranked-note { grid-column: 1 / -1; margin: 0; color: #e5c78c; font-size: 11px; }
-.viewport .game-frame .menu-nav .menu-nav-ranks { border-color: rgba(255, 196, 90, .5); color: #ffe2a0; }
-
-/* After a ranked game: points won or lost, or a new rank. */
-.rank-result {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 8px auto 0;
-  padding: 6px 16px 6px 8px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 14px;
-  background: rgba(10, 11, 16, .85);
-  animation: rank-result-in .6s cubic-bezier(.2, .9, .3, 1.3) both;
-}
-.rank-result.is-plus { border-color: rgba(110, 220, 150, .5); }
-.rank-result.is-minus { border-color: rgba(240, 90, 100, .45); }
-.rank-result.is-promoted { border-color: #ffd36b; box-shadow: 0 0 22px rgba(255, 200, 90, .45); }
-.rank-result .rank-result-emblem { width: 44px; }
-.rank-result.is-promoted .rank-result-emblem { width: 56px; animation: rank-promote 1.2s ease-out both; }
-.rank-result-copy { display: grid; text-align: left; line-height: 1.2; }
-.rank-result-copy small { color: #b5ab9c; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
-.rank-result-copy b { font-family: var(--display); font-size: 19px; color: #fff; }
-.rank-result.is-plus .rank-result-copy b { color: #9ff0c4; }
-.rank-result.is-minus .rank-result-copy b { color: #ffb0b6; }
-.rank-result.is-promoted .rank-result-copy b { color: #ffe39a; }
-.rank-result-copy i { color: #9d968f; font-size: 10px; font-style: normal; }
-.viewport .game-frame .mono-actions .rank-result { display: flex; margin: 0 0 8px; }
-@keyframes rank-result-in { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes rank-promote { 0% { transform: scale(.4) rotate(-12deg); filter: brightness(2.2); } 60% { transform: scale(1.15) rotate(3deg); } 100% { transform: none; } }
-
-/* The ranking screen: the player's rank on the left, ladder, top players and history on the right. */
-.viewport .game-frame .rank-game-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--gold-faint); border-radius: 999px; background: rgba(8, 9, 13, .8); }
-.viewport .game-frame .rank-game-tabs button { min-height: 30px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #a59e96; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
-.viewport .game-frame .rank-game-tabs button.is-picked { background: linear-gradient(180deg, #e9c47a, #a87b35); color: #1a1006; }
-.viewport .game-frame .ranks-body { display: grid; grid-template-columns: minmax(230px, 36%) minmax(0, 1fr); gap: 12px; min-height: 0; }
-.viewport .game-frame .rank-hero-card {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 8px;
-  padding: 12px 14px 14px;
-  border: 1px solid color-mix(in srgb, var(--m-mid) 55%, transparent);
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--m-glow) 70%, transparent), transparent 55%),
-    linear-gradient(180deg, rgba(20, 20, 27, .95), rgba(8, 9, 14, .97));
-  box-shadow: var(--panel-shadow), inset 0 0 40px rgba(0, 0, 0, .5);
-  text-align: center;
-  overflow: hidden;
-}
-.viewport .game-frame .rank-hero-card .rank-hero-emblem { width: clamp(84px, 24svh, 150px); }
-.rank-hero-text { display: grid; gap: 1px; }
-.rank-hero-text small { color: #a59e96; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
-.viewport .game-frame .rank-hero-text h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(24px, 6svh, 34px);
-  line-height: 1.05;
-  color: transparent;
-  background: linear-gradient(180deg, #fff 0%, var(--m-hi) 30%, var(--m-mid) 70%, var(--m-lo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .7));
-}
-.rank-hero-points { color: #f2ead9; font-family: var(--display); font-size: 20px; }
-.rank-hero-points span { color: #9d968f; font-family: inherit; font-size: 12px; }
-.rank-progress { width: 100%; display: grid; gap: 5px; }
-.rank-progress-bar { height: 8px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; background: rgba(0, 0, 0, .5); overflow: hidden; }
-.rank-progress-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--m-lo), var(--m-mid), var(--m-hi)); box-shadow: 0 0 10px var(--m-glow); }
-.rank-progress span { display: inline-flex; justify-content: center; align-items: center; gap: 4px; color: #a9a29a; font-size: 10.5px; }
-.rank-progress span b { color: var(--m-hi); }
-.rank-stats { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-.rank-stats span { display: grid; gap: 1px; padding: 5px 2px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 9px; background: rgba(0, 0, 0, .35); color: #8f8a8e; font-size: 8.5px; }
-.rank-stats b { color: #f2ead9; font-family: var(--display); font-size: 16px; }
-.viewport .game-frame .rank-play { min-height: 34px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; }
-
-.viewport .game-frame .rank-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.viewport .game-frame .rank-views button { display: inline-flex; align-items: center; gap: 5px; }
-.rank-ladder, .rank-board, .rank-log { min-height: 0; flex: 1; display: grid; align-content: start; gap: 6px; overflow-y: auto; padding-right: 2px; }
-.rank-step {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto 78px;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 10px 5px 6px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 12px;
-  background: rgba(12, 13, 19, .82);
-}
-.rank-step .rank-step-emblem { width: 44px; }
-.rank-step.is-locked .rank-step-emblem { filter: grayscale(.85) brightness(.55); }
-.rank-step.is-locked .title-badge { filter: grayscale(.8) brightness(.6); }
-.rank-step.is-current { border-color: rgba(255, 210, 120, .55); background: linear-gradient(110deg, rgba(80, 56, 16, .45), rgba(12, 13, 19, .9) 60%); box-shadow: 0 0 14px rgba(255, 196, 90, .18); }
-.rank-step-copy { min-width: 0; display: grid; }
-.rank-step-copy b { color: #f2ead9; font-size: 13.5px; }
-.rank-step.is-locked .rank-step-copy b { color: #8f8a8e; }
-.rank-step-copy small { color: #8f8a8e; font-size: 10px; }
-.rank-step.is-current .rank-step-copy small { color: #ffd98a; font-weight: 700; }
-.rank-step-none { color: #6f6a6e; font-size: 10px; }
-.viewport .game-frame .rank-step-action { min-height: 28px; padding: 0 10px; display: inline-flex; justify-content: center; align-items: center; gap: 4px; font-size: 10px; }
-.rank-step-lock { display: inline-flex; justify-content: center; align-items: center; gap: 4px; color: #6f6a6e; font-size: 10px; }
-.rank-rules { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 4px 0 0; padding: 8px 10px; border: 1px dashed rgba(255, 255, 255, .12); border-radius: 10px; list-style: none; color: #a9a29a; font-size: 10.5px; }
-.rank-rules li { display: inline-flex; align-items: center; gap: 5px; }
-.rank-rules b, .rank-change b { font-family: var(--display); font-size: 14px; }
-.is-plus { color: #8fe8b5; }
-.is-minus { color: #ff9aa3; }
-.rank-empty { display: flex; align-items: center; gap: 8px; margin: 12px 4px; color: #8f8a8e; font-size: 12px; }
-.rank-leader { display: grid; grid-template-columns: 26px 36px minmax(0, 1fr) 32px 70px; align-items: center; gap: 9px; padding: 5px 10px 5px 6px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 11px; background: rgba(12, 13, 19, .82); }
-.rank-leader.is-me { border-color: rgba(255, 210, 120, .5); }
-.rank-leader-place { color: #8f8a8e; font-family: var(--display); font-size: 15px; text-align: center; }
-.rank-leader.is-top1 .rank-leader-place { color: #ffd36b; }
-.rank-leader.is-top2 .rank-leader-place { color: #dfe6ef; }
-.rank-leader.is-top3 .rank-leader-place { color: #e2a06a; }
-.viewport .game-frame .rank-leader-avatar { width: 32px; height: 32px; font-size: 11px; }
-.viewport .game-frame .rank-leader .avatar-frame.is-painted { inset: -24%; }
-.rank-leader-name { min-width: 0; display: grid; justify-items: start; gap: 2px; }
-.rank-leader-name b { max-width: 100%; overflow: hidden; color: #f2ead9; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.rank-leader .rank-leader-emblem { width: 32px; }
-.rank-leader-points { display: grid; justify-items: end; line-height: 1.1; }
-.rank-leader-points b { color: #ffe2a0; font-family: var(--display); font-size: 16px; }
-.rank-leader-points small { color: #8f8a8e; font-size: 9px; }
-.rank-change { display: grid; grid-template-columns: 74px 46px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; background: rgba(12, 13, 19, .82); }
-.rank-change-outcome { font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-.rank-change.is-win .rank-change-outcome { color: #8fe8b5; }
-.rank-change.is-loss .rank-change-outcome { color: #ff9aa3; }
-.rank-change-total { color: #c9c1b6; font-size: 11px; }
-.rank-change small { color: #77727a; font-size: 10px; }
-
-@media (max-height: 380px), (max-width: 760px) {
-  .viewport .game-frame .ranks-body { grid-template-columns: minmax(200px, 35%) minmax(0, 1fr); gap: 8px; }
-  .viewport .game-frame .rank-hero-card { gap: 6px; padding: 8px 10px 10px; }
-  .rank-step { grid-template-columns: 36px minmax(0, 1fr) auto 70px; gap: 7px; }
-  .rank-step .rank-step-emblem { width: 36px; }
-  .viewport .game-frame .profile-ranks .rank-chip-emblem { width: 32px; }
-}
-
 /* In-game settings: always closable. The X stays in the corner, a tap outside closes, and on a
  * short phone screen the card scrolls instead of pushing its button off the screen. */
 .viewport .game-frame .game-settings-modal {
@@ -3844,12 +3009,6 @@ button.rank-chip:active { filter: brightness(1.15); }
   .viewport .game-frame .game-settings-modal > p { margin: 4px 0 6px; }
 }
 .chat-expiry-note { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 2px auto 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .05); color: #8f8a8e; font-size: 9.5px; list-style: none; }
-
-/* Ranked Mafia: "done" for the current step. */
-.viewport .game-frame .done-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin-top: 10px; }
-.viewport .game-frame .done-button { min-height: 32px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; }
-.viewport .game-frame .done-count { color: #a9a29a; font-size: 9.5px; }
-.viewport .game-frame .done-bar { justify-content: center; }
 
 /* ================= Two currencies: coins (earned) and diamonds (bought) ================= */
 .diamond-count { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid rgba(110, 200, 255, .5); border-radius: 999px; background: linear-gradient(180deg, rgba(20, 60, 100, .6), rgba(8, 24, 48, .7)); color: #a8e4ff; font-size: 11px; font-weight: 700; white-space: nowrap; font-family: inherit; }
@@ -3991,784 +3150,11 @@ button.rank-chip:active { filter: brightness(1.15); }
   .pass-column { width: 82px; }
 }
 
-/* Rank prizes on the ladder; coins after a game. */
-.rank-reward { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; color: #a9a29a; font-size: 9.5px; }
-.rank-reward-coins { display: inline-flex; align-items: center; gap: 3px; color: #ffd979; font-weight: 700; }
-.rank-reward-soon { display: inline-flex; align-items: center; gap: 3px; color: #8f8a8e; font-style: italic; }
-.rank-reward.is-earned { color: #8fe8b5; }
+/* After a game: the coins it paid. */
+.match-reward { display: inline-flex; align-items: center; margin: 8px auto 0; padding: 4px; border: 1px solid rgba(255, 209, 102, .35); border-radius: 14px; background: rgba(10, 11, 16, .85); animation: match-reward-in .6s cubic-bezier(.2, .9, .3, 1.3) both; }
+.match-reward .result-coins { margin: 0; }
+@keyframes match-reward-in { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
 .result-coins { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; padding: 3px 10px; border: 1px solid rgba(255, 209, 102, .45); border-radius: 999px; background: rgba(60, 44, 10, .6); color: #ffd979; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.rank-result.is-coins { padding: 4px; border-color: rgba(255, 209, 102, .35); }
-.rank-result.is-coins .result-coins { margin: 0; }
-
-/* ================= Monopoly: the classic 40-tile board (Richup layout) ================= */
-
-/* The board gets a little more of the width now that each side has nine tiles. */
-.viewport .game-frame .mono {
-  grid-template-columns: minmax(0, 2fr) minmax(236px, 1fr);
-}
-
-.viewport .game-frame .mono-board {
-  grid-template-columns: 1.3fr repeat(9, minmax(0, 1fr)) 1.3fr;
-  grid-template-rows: 1.3fr repeat(9, minmax(0, 1fr)) 1.3fr;
-  gap: 2px;
-  padding: 3px;
-}
-
-.viewport .game-frame .mono-center {
-  grid-row: 2 / 11;
-  grid-column: 2 / 11;
-  /* Room for the pieces that lean in from the track. */
-  padding: 20px 22px;
-}
-
-.viewport .game-frame .mono-tile {
-  border-radius: 2px;
-}
-
-.viewport .game-frame .mono-tile-body {
-  gap: 0;
-  padding: 1px;
-}
-
-.viewport .game-frame .mono-tile-name {
-  font-size: clamp(7.5px, 2.2vh, 11px);
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.viewport .game-frame .mono-tile-price {
-  font-size: clamp(6.5px, 1.8vh, 9.5px);
-  line-height: 1.1;
-}
-
-.viewport .game-frame .mono-tile-icon svg {
-  width: clamp(9px, 2.6vh, 13px);
-  height: clamp(9px, 2.6vh, 13px);
-}
-
-.viewport .game-frame .mono-tile.is-corner .mono-tile-icon svg {
-  width: clamp(12px, 3.8vh, 19px);
-  height: clamp(12px, 3.8vh, 19px);
-}
-
-.viewport .game-frame .is-corner .mono-tile-name {
-  font-size: clamp(7.5px, 2.3vh, 12px);
-}
-
-/* The colour band always faces the board centre. */
-.viewport .game-frame .mono-tile.is-top .mono-tile-band {
-  order: 2;
-}
-
-.viewport .game-frame .mono-tile-band {
-  flex-basis: 18%;
-  max-height: 8px;
-  min-height: 4px;
-}
-
-.viewport .game-frame .mono-tile.is-left .mono-tile-band,
-.viewport .game-frame .mono-tile.is-right .mono-tile-band {
-  flex: 0 0 5px;
-}
-
-.viewport .game-frame :is(.is-left, .is-right) .mono-tile-name {
-  font-size: clamp(7.5px, 2.4vh, 11.5px);
-  -webkit-line-clamp: 1;
-}
-
-.viewport .game-frame .mono-tile.kind-parking .mono-pot-amount {
-  color: #f1d79a;
-  font-weight: 800;
-}
-
-/* Pieces: round profile pictures standing on the tile's inner edge, mostly over the board centre,
-   so the place name stays readable. Players sharing a tile get smaller pieces that overlap less. */
-.viewport .game-frame .mono-tile > .mono-tokens {
-  --size: clamp(18px, 7.4vh, 38px);
-  /* How much of a piece stands inside its tile; the rest leans over the board centre. */
-  --in: .3;
-  inset: auto;
-  z-index: 3;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-}
-
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-top { top: calc(100% - var(--size) * var(--in)); left: 50%; transform: translateX(-50%); }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-bottom { bottom: calc(100% - var(--size) * var(--in)); left: 50%; transform: translateX(-50%); }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-left { left: calc(100% - var(--size) * var(--in)); top: 50%; transform: translateY(-50%); }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-right { right: calc(100% - var(--size) * var(--in)); top: 50%; transform: translateY(-50%); flex-direction: row-reverse; }
-
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-corner-br { top: calc(100% - var(--size) * var(--in)); left: calc(100% - var(--size) * var(--in)); }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-corner-bl { top: calc(100% - var(--size) * var(--in)); right: calc(100% - var(--size) * var(--in)); flex-direction: row-reverse; }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-corner-tl { bottom: calc(100% - var(--size) * var(--in)); right: calc(100% - var(--size) * var(--in)); flex-direction: row-reverse; }
-.viewport .game-frame .mono-tile > .mono-tokens.tokens-corner-tr { bottom: calc(100% - var(--size) * var(--in)); left: calc(100% - var(--size) * var(--in)); }
-
-.viewport .game-frame .mono-tile > .mono-tokens.count-2 { --k: .8; }
-.viewport .game-frame .mono-tile > .mono-tokens.count-3 { --k: .7; }
-.viewport .game-frame .mono-tile > .mono-tokens.count-4 { --k: .62; }
-
-.viewport .game-frame .mono-tile .mono-token {
-  width: calc(var(--size) * var(--k, 1));
-  height: calc(var(--size) * var(--k, 1));
-  border: 2px solid var(--owner, #d2b073);
-  font-size: calc(var(--size) * var(--k, 1) * .42);
-  box-shadow: 0 0 0 1.5px #0b0e14, 0 3px 8px #000e;
-  animation: mono-land .5s cubic-bezier(.2, .9, .3, 1.25) both;
-}
-
-.viewport .game-frame .mono-tile .mono-token + .mono-token {
-  margin-right: 0;
-  margin-left: calc(var(--size) * var(--k, 1) * -.2);
-}
-
-.viewport .game-frame .mono-tile > :is(.tokens-right, .tokens-corner-bl, .tokens-corner-tl) .mono-token + .mono-token {
-  margin-left: 0;
-  margin-right: calc(var(--size) * var(--k, 1) * -.2);
-}
-
-.viewport .game-frame .mono-tile .mono-token.is-turn {
-  width: calc(var(--size) * var(--k, 1) * 1.14);
-  height: calc(var(--size) * var(--k, 1) * 1.14);
-  border-color: #f1d79a;
-  box-shadow: 0 0 0 2px #0b0e14, 0 0 12px 3px #f1d79acc, 0 3px 8px #000e;
-  animation: mono-land .5s cubic-bezier(.2, .9, .3, 1.25) both, mono-hop 1s .5s ease-in-out infinite;
-}
-
-.viewport .game-frame .mono-tile .mono-token.is-me:not(.is-turn) {
-  box-shadow: 0 0 0 1.5px #0b0e14, 0 0 0 3px #ff5ca866, 0 3px 8px #000e;
-}
-
-/* With a piece on it, a side tile moves its name to the outer side, away from the piece. */
-.viewport .game-frame .mono-tile.is-left.has-tokens .mono-tile-body {
-  align-items: flex-start;
-  padding-left: 3px;
-  text-align: left;
-}
-
-.viewport .game-frame .mono-tile.is-right.has-tokens .mono-tile-body {
-  align-items: flex-end;
-  padding-right: 3px;
-  text-align: right;
-}
-
-/* Top and bottom tiles keep their name on the outer edge too. */
-.viewport .game-frame .mono-tile.is-top.has-tokens .mono-tile-body {
-  justify-content: flex-start;
-  padding-top: 2px;
-}
-
-.viewport .game-frame .mono-tile.is-bottom.has-tokens .mono-tile-body {
-  justify-content: flex-end;
-  padding-bottom: 2px;
-}
-
-@keyframes mono-land {
-  0% { opacity: 0; transform: translateY(-55%) scale(1.45); }
-  60% { opacity: 1; transform: translateY(6%) scale(.94); }
-  100% { opacity: 1; transform: none; }
-}
-
-/* The tile a piece just landed on glows in that player's colour. */
-.viewport .game-frame .mono-tile.is-active {
-  border-color: #f1d79a;
-}
-
-/* Vacation pot in the board centre. */
-.viewport .game-frame .mono-pot-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-  border: 1px solid #f1d79a66;
-  border-radius: 13px;
-  background: linear-gradient(180deg, #3a2d19cc, #1b1510cc);
-  color: #d8c18d;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.viewport .game-frame .mono-pot-badge b {
-  color: #ffe2a0;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 14px;
-  letter-spacing: .3px;
-}
-
-.viewport .game-frame .mono-side-head .mono-guide-button {
-  flex: none;
-}
-
-@media (orientation: portrait), (max-width: 620px) {
-  .viewport .game-frame .mono-board {
-    aspect-ratio: 1.15;
-  }
-}
-
-/* ---------- Board-game rules: lobby card buttons and the host editor ---------- */
-
-.viewport .game-frame .board-rules-buttons {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.viewport .game-frame .lobby-rules header .board-rules-buttons {
-  color: inherit;
-  letter-spacing: 0;
-}
-
-.viewport .game-frame .board-rules .rules-roles span.is-cash {
-  border-color: #f1d79a66;
-  color: #f1d79a;
-  font-weight: 700;
-}
-
-.viewport .game-frame .board-rules-modal .rules-row {
-  flex-wrap: wrap;
-}
-
-.viewport .game-frame .board-rules-modal .rules-row > span {
-  min-width: 84px;
-}
-
-.viewport .game-frame .board-rule-switches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.viewport .game-frame .board-rule-switches > button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-  padding: 7px 9px;
-  border: 1px solid #ffffff1f;
-  border-radius: 10px;
-  background: #15110e;
-  color: #e7ddcc;
-  text-align: left;
-}
-
-.viewport .game-frame .board-rule-switches > button.is-on {
-  border-color: #d2b07399;
-  background: linear-gradient(160deg, #2c2116, #17120e);
-}
-
-.viewport .game-frame .board-rule-switches > button > span {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.viewport .game-frame .board-rule-switches b {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.viewport .game-frame .board-rule-switches small {
-  color: #9d9389;
-  font-size: 9.5px;
-  line-height: 1.3;
-}
-
-.viewport .game-frame .board-rule-switches .toggle {
-  display: block;
-  flex: none;
-  margin-left: 0;
-}
-
-/* ---------- Game hub: "how to play" link on the board-game card ---------- */
-
-.hub-card > .hub-guide {
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 11px;
-  border: 1px solid #f6e2b099;
-  border-radius: 14px;
-  background: #0b0d13cc;
-  color: #f3d48e;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  box-shadow: 0 4px 12px #0008;
-}
-
-/* ---------- Board-game guide: short illustrated pages ---------- */
-
-.viewport .game-frame .guide-backdrop {
-  z-index: 40;
-  padding: 8px;
-}
-
-.viewport .game-frame .mono-guide {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  gap: 8px;
-  width: min(700px, 97%);
-  height: min(400px, calc(100% - 8px));
-  padding: 10px 14px 12px;
-  border-color: #d2b07388;
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 15% 20%, #3a2a1544, transparent 55%),
-    linear-gradient(160deg, #1a1712, #0e0f15 70%);
-  text-align: left;
-}
-
-.viewport .game-frame .mono-guide-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.viewport .game-frame .mono-guide-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #c9a96a;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.viewport .game-frame .mono-guide-tabs {
-  position: relative;
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.viewport .game-frame .mono-guide-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.viewport .game-frame .mono-guide-tabs button {
-  flex: none;
-  height: 24px;
-  padding: 0 9px;
-  border: 1px solid #ffffff1a;
-  border-radius: 12px;
-  background: #13110f;
-  color: #8f877d;
-  font-size: 10.5px;
-  white-space: nowrap;
-}
-
-.viewport .game-frame .mono-guide-tabs button.is-seen {
-  color: #c7b996;
-}
-
-.viewport .game-frame .mono-guide-tabs button.is-current {
-  border-color: #f1d79a;
-  background: linear-gradient(160deg, #3a2d19, #1b1510);
-  color: #f1d79a;
-}
-
-.viewport .game-frame .mono-guide-page {
-  display: grid;
-  grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);
-  gap: 14px;
-  min-height: 0;
-  animation: guide-page .28s ease-out;
-}
-
-@keyframes guide-page {
-  from { opacity: 0; transform: translateX(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-.viewport .game-frame .mono-guide-art {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  border: 1px solid #d2b07333;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 0 56%, #d2b07322 56.5% 57.5%, transparent 58%),
-    radial-gradient(ellipse at 50% 45%, #1d3a36 0, #12241f 50%, #0b1512 100%);
-  box-shadow: inset 0 0 30px #000b;
-  color: #f1d79a;
-  overflow: hidden;
-}
-
-.viewport .game-frame .guide-art-stack {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px;
-  filter: drop-shadow(0 4px 10px #000a);
-}
-
-.viewport .game-frame .guide-art-stack > svg {
-  color: #f1d79a;
-}
-
-.viewport .game-frame .guide-art-stack:has(> .guide-tag) {
-  flex-direction: column;
-}
-
-.viewport .game-frame .guide-coin-row {
-  display: flex;
-  gap: 3px;
-  color: #ffd36b;
-}
-
-.viewport .game-frame .guide-dice {
-  display: flex;
-  gap: 8px;
-}
-
-.viewport .game-frame .guide-die {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 40px;
-  height: 40px;
-  padding: 5px;
-  gap: 2px;
-  border-radius: 8px;
-  background: linear-gradient(160deg, #fffaf0, #e7dcc6);
-  box-shadow: inset 0 -3px 0 #0003, 0 4px 8px #0008;
-}
-
-.viewport .game-frame .guide-die i {
-  border-radius: 50%;
-}
-
-.viewport .game-frame .guide-die i.on {
-  background: #1c1a19;
-}
-
-.viewport .game-frame .guide-tag {
-  padding: 3px 10px;
-  border: 1px solid #f1d79a88;
-  border-radius: 11px;
-  background: #1b1510;
-  color: #f1d79a;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.viewport .game-frame .guide-tag.is-big {
-  font-size: 22px;
-}
-
-.viewport .game-frame .guide-deed {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: 66px;
-  padding: 0 0 6px;
-  overflow: hidden;
-  border: 1px solid #ffffff2a;
-  border-radius: 5px;
-  background: linear-gradient(170deg, #232834, #141821);
-  color: #ece6dc;
-  text-align: center;
-}
-
-.viewport .game-frame .guide-deed > i {
-  justify-self: stretch;
-  height: 12px;
-  margin-bottom: 3px;
-  background: var(--band, #666);
-}
-
-.viewport .game-frame .guide-deed b {
-  max-width: 100%;
-  overflow: hidden;
-  padding: 0 3px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.viewport .game-frame .guide-deed small {
-  color: #b9b2a8;
-  font-size: 10px;
-}
-
-.viewport .game-frame .guide-deed em {
-  padding: 1px 6px;
-  border-radius: 8px;
-  background: #f1d79a22;
-  color: #f1d79a;
-  font-size: 9.5px;
-  font-style: normal;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.viewport .game-frame .guide-set .guide-deed {
-  width: 56px;
-}
-
-.viewport .game-frame .guide-set .guide-deed b {
-  font-size: 10.5px;
-}
-
-.viewport .game-frame .guide-houses {
-  display: flex;
-  gap: 4px;
-}
-
-.viewport .game-frame .guide-houses i {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px 3px 2px 2px;
-  background: #7ed39b;
-  box-shadow: 0 2px 4px #000a;
-  clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%);
-}
-
-.viewport .game-frame .guide-hotel {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: #c4423f;
-  color: #fff;
-  box-shadow: 0 3px 8px #000a;
-}
-
-.viewport .game-frame .guide-icon-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 34px);
-  gap: 6px;
-}
-
-.viewport .game-frame .guide-icon-grid svg {
-  box-sizing: content-box;
-  padding: 7px;
-  border: 1px solid #d2b07355;
-  border-radius: 8px;
-  background: #0b0e14aa;
-}
-
-.viewport .game-frame .guide-bars {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: repeating-linear-gradient(90deg, #ffffff10 0 4px, transparent 4px 12px), #3a2128;
-  box-shadow: inset 0 0 0 2px #c2485288;
-  color: #f0b4b4;
-}
-
-.viewport .game-frame .guide-trade {
-  flex-wrap: nowrap;
-}
-
-.viewport .game-frame .mono-guide-copy {
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-}
-
-.viewport .game-frame .mono-guide-copy h2 {
-  margin: 0 0 6px;
-  color: #f1d79a;
-  font-family: var(--display, 'Barlow Condensed', sans-serif);
-  font-size: clamp(18px, 5.5vh, 24px);
-  font-weight: 700;
-  letter-spacing: .4px;
-}
-
-.viewport .game-frame .mono-guide-copy p,
-.viewport .game-frame .guide-list li {
-  margin: 0 0 6px;
-  color: #d8cfc0;
-  font-size: clamp(11px, 3.1vh, 13px);
-  line-height: 1.42;
-}
-
-.viewport .game-frame .mono-guide-copy p b,
-.viewport .game-frame .guide-list b {
-  color: #fff1cf;
-}
-
-.viewport .game-frame .mono-guide-copy p svg {
-  vertical-align: -1px;
-  color: #d2b073;
-}
-
-.viewport .game-frame .mono-guide-copy .guide-note {
-  color: #a59a88;
-  font-size: clamp(10px, 2.8vh, 12px);
-}
-
-.viewport .game-frame .guide-list {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.viewport .game-frame .guide-list li svg {
-  margin-right: 4px;
-  vertical-align: -1px;
-  color: #d2b073;
-}
-
-.viewport .game-frame .guide-flags {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.viewport .game-frame .guide-flags li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
-  border: 1px solid #ffffff17;
-  border-radius: 9px;
-  background: #13110f;
-  color: #8f877d;
-  font-size: 11.5px;
-}
-
-.viewport .game-frame .guide-flags li span {
-  flex: none;
-  padding: 1px 6px;
-  border-radius: 7px;
-  background: #ffffff10;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .6px;
-}
-
-.viewport .game-frame .guide-flags li.is-on {
-  border-color: #d2b07366;
-  color: #efe4cf;
-}
-
-.viewport .game-frame .guide-flags li.is-on span {
-  background: #3ddc8433;
-  color: #8fe8b5;
-}
-
-.viewport .game-frame .mono-guide-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.viewport .game-frame .mono-guide-foot .primary-button,
-.viewport .game-frame .mono-guide-foot .secondary-button {
-  height: 34px;
-  padding: 0 14px;
-}
-
-.viewport .game-frame .mono-guide-dots {
-  display: flex;
-  gap: 5px;
-}
-
-.viewport .game-frame .mono-guide-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffffff26;
-  transition: width .2s, background .2s;
-}
-
-.viewport .game-frame .mono-guide-dots i.on {
-  width: 16px;
-  border-radius: 3px;
-  background: #f1d79a;
-}
-
-@media (orientation: portrait), (max-width: 560px) {
-  .viewport .game-frame .mono-guide {
-    height: min(560px, calc(100% - 8px));
-  }
-
-  .viewport .game-frame .mono-guide-page {
-    grid-template-columns: 1fr;
-    grid-template-rows: 120px minmax(0, 1fr);
-  }
-
-  .viewport .game-frame .board-rule-switches,
-  .viewport .game-frame .guide-flags {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Side columns are wide and short: names may take two lines there too. */
-.viewport .game-frame :is(.is-left, .is-right) .mono-tile-name {
-  -webkit-line-clamp: 2;
-  font-size: clamp(7px, 2.15vh, 10.5px);
-}
-
-.viewport .game-frame :is(.is-left, .is-right) .mono-tile-price {
-  font-size: clamp(6px, 1.7vh, 9px);
-}
-
-.viewport .game-frame :is(.is-left, .is-right) .mono-tile-icon {
-  display: none;
-}
-
-.viewport .game-frame .mono-side-head {
-  gap: 6px;
-}
-
-.viewport .game-frame .mono-side-head b {
-  white-space: nowrap;
-}
-
-.viewport .game-frame .board-rules header > span {
-  white-space: nowrap;
-}
-
-.viewport .game-frame .board-rules .lobby-rules-edit.is-guide {
-  border-color: #f1d79a;
-  background: linear-gradient(180deg, #3a2d19, #1b1510);
-}
-
-.viewport .game-frame .board-rules .lobby-rules-edit.is-icon {
-  justify-content: center;
-  width: 26px;
-  padding: 0;
-}
-
-/* One line of rule chips, fading out at the edge, so the card stays short on small phones. */
-.viewport .game-frame .board-rules .rules-roles {
-  flex-wrap: nowrap;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, #000 85%, transparent);
-}
-
-.viewport .game-frame .guide-set .guide-deed {
-  width: 62px;
-}
-
-.viewport .game-frame .guide-set .guide-deed b {
-  font-size: 10px;
-  letter-spacing: -.1px;
-}
 
 /* ================= Plain looks (coins): still and matte, no glow, no motion ================= */
 
@@ -4815,7 +3201,7 @@ button.rank-chip:active { filter: brightness(1.15); }
 .row-border.is-plain.border-double { box-shadow: inset 0 0 0 1.5px #c9a96a, inset 0 0 0 3.5px rgba(10, 11, 16, .92), inset 0 0 0 5px #c9a96a; }
 .row-border.is-plain.border-double > i { display: none; }
 
-/* ================= Rank looks: new animated rings and borders ================= */
+/* ================= Legacy looks (former rank prizes): animated rings and borders ================= */
 
 /* Утаат: a charcoal ring with smoke drifting round it and rising off the top. */
 .frame-smoke .avatar-frame::before {
@@ -4867,10 +3253,10 @@ button.rank-chip:active { filter: brightness(1.15); }
 .border-jade { --rb-glow: rgba(80, 220, 150, .45); --rb-colors: conic-gradient(#0d5a39, #45c78a 12%, #dcffec 16%, #2e9a68 24%, #0b4a2f 45%, #45c78a 60%, #dcffec 66%, #2e9a68 72%, #0d5a39 88%); }
 .border-jade > i::before { animation-duration: 3.6s; }
 
-/* ================= Shop: rank prizes and the ladder's prize line ================= */
+/* ================= Shop: section notes and the not-for-sale tag ================= */
 
 .shop-section-note { margin: -2px 0 6px; color: #8f8a8e; font-size: 10px; }
-.shop-rank-lock {
+.shop-lock {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4884,10 +3270,6 @@ button.rank-chip:active { filter: brightness(1.15); }
   font-weight: 700;
   text-align: center;
 }
-.rank-reward-item { display: inline-flex; align-items: center; gap: 5px; color: inherit; }
-.viewport .game-frame .rank-reward .rank-reward-frame { width: 18px; height: 18px; margin: 2px 3px; font-size: 0; }
-.viewport .game-frame .rank-reward .rank-reward-frame .avatar-frame > i.fx { display: none; }
-.rank-reward-border { position: relative; display: inline-block; width: 30px; height: 14px; border-radius: 5px; background: rgba(12, 14, 20, .9); }
 
 /* ================= Limited offers ("Онцлох") ================= */
 
@@ -5114,4 +3496,192 @@ button.rank-chip:active { filter: brightness(1.15); }
   letter-spacing: .12em;
   vertical-align: middle;
   white-space: nowrap;
+}
+
+/* ---------- Profile backdrops: a painted picture behind the avatar ----------
+ * The player's backdrop (backdrops.ts) fills their profile showcase inside its gold edge; a small
+ * portrait card (.backdrop-card, the showcase in miniature) carries it on the player card, in the
+ * shop, in gifts and in the Battle Pass. A soft dark pool in the middle keeps the avatar and its
+ * frame clear of the picture, and the bottom darkens a little under the title plaque.
+ * Without a backdrop nothing here applies and the showcase stays as it was. */
+.viewport .game-frame .profile-showcase.has-backdrop {
+  background:
+    var(--backdrop) center / cover no-repeat padding-box,
+    linear-gradient(180deg, var(--sc-bg, #16151c), #07080c 92%) padding-box,
+    linear-gradient(155deg, var(--m-hi), var(--m-mid) 22%, var(--m-lo) 48%, var(--m-mid) 74%, var(--m-hi)) border-box;
+}
+.viewport .game-frame .profile-showcase.has-backdrop .sc-backdrop {
+  background:
+    radial-gradient(ellipse 50% 36% at 50% 44%, rgba(4, 5, 9, .5), rgba(4, 5, 9, .18) 62%, transparent 100%),
+    linear-gradient(180deg, rgba(4, 5, 9, .28), transparent 22%, transparent 66%, rgba(4, 5, 9, .6));
+}
+
+/* The card is a size container: the avatar on it is sized in cqw, so it keeps the same share of the
+ * card (with room for a painted frame) whether the card is a gift tile or the shop's big preview. */
+.backdrop-card {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 4 / 5;
+  container-type: inline-size;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 52% 40% at 50% 47%, rgba(4, 5, 9, .5), rgba(4, 5, 9, .16) 64%, transparent 100%) padding-box,
+    radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(0, 0, 0, .55) 100%) padding-box,
+    var(--backdrop, none) center / cover no-repeat padding-box,
+    linear-gradient(180deg, #16151c, #07080c) padding-box,
+    linear-gradient(155deg, #fff1cf, #d8b066 22%, #6e4a17 48%, #d8b066 74%, #fff1cf) border-box;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .5), 0 0 12px rgba(226, 192, 132, .22);
+}
+.viewport .game-frame .backdrop-card > .avatar { width: 46cqw; height: 46cqw; margin: 0; font-size: 16cqw; }
+
+/* Player card: the avatar sits on the card instead of straight on the row. */
+.viewport .game-frame .pcard-showcase { width: 128px; }
+.viewport .game-frame .pcard-showcase > .pcard-avatar,
+.viewport .game-frame .pcard-showcase > .pcard-avatar.has-frame,
+.viewport .game-frame .pcard-showcase > .pcard-avatar:has(> .is-painted) { width: 55cqw; height: 55cqw; margin: 0; font-size: 19cqw; }
+
+/* Shop: a portrait card as tall as the frame previews, my avatar (with my frame) on it. */
+.viewport .game-frame .shop-grid.kind-backdrop { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.viewport .game-frame .shop-grid.kind-backdrop .shop-visual { height: 152px; background: none; }
+.viewport .game-frame .backdrop-preview { height: 100%; }
+.viewport .game-frame .backdrop-preview.is-large { height: auto; width: 168px; margin: 12px 0 8px; }
+/* Featured offers: the card's other looks are small, but a backdrop needs some height to read. */
+.viewport .game-frame .shop-grid.kind-offers .shop-visual:has(> .backdrop-preview) { height: 112px; background: none; }
+
+/* Gifts and the Battle Pass: a small card. */
+.viewport .game-frame .gift-grid .gift-backdrop-preview { width: 46px; margin: 2px 0 5px; }
+.viewport .game-frame .pass-cell .pass-backdrop { width: 46px; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .viewport .game-frame .pcard-showcase { width: 112px; }
+  .viewport .game-frame .shop-grid.kind-backdrop { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+  .viewport .game-frame .shop-grid.kind-backdrop .shop-visual { height: 136px; }
+  .viewport .game-frame .backdrop-preview.is-large { width: 132px; margin: 8px 0 6px; }
+}
+@media (orientation: landscape) and (max-height: 380px) {
+  /* The player card keeps its height: the card is no taller than a painted frame on the bare row. */
+  .viewport .game-frame .pcard-showcase { width: 92px; }
+  .viewport .game-frame .backdrop-preview.is-large { width: 104px; margin: 4px 0 2px; }
+}
+
+/* ---------- Admin: Who Am I content (AdminWhoAmI.tsx) ----------
+ * Categories, then one category's entries. Every button here is a full 44 px tap target; rows wrap their
+ * actions under the text when the pane is narrow. */
+.whoami-admin-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.whoami-admin-head .admin-refresh { margin-left: auto; }
+.whoami-admin-title { flex: 1; min-width: 120px; display: grid; gap: 1px; }
+.whoami-admin-title b { color: #f4ead7; font-size: 15px; line-height: 1.15; }
+.whoami-admin-title small { color: #9d968f; font-size: 10px; }
+.viewport .game-frame .whoami-admin :is(.whoami-admin-add, .whoami-admin-back, .whoami-admin-icon, .whoami-admin-confirm .danger-button, .whoami-admin-confirm .icon-button) {
+  flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 10.5px;
+}
+.viewport .game-frame .whoami-admin .whoami-admin-icon { padding: 0; }
+.viewport .game-frame .whoami-admin-head .admin-refresh { width: 44px; height: 44px; }
+.admin-note.is-warning { color: #ffb4ba; }
+.whoami-admin-tools { display: flex; gap: 6px; align-items: center; }
+.viewport .game-frame .whoami-admin-search { flex: 1; min-width: 0; min-height: 44px; }
+.viewport .game-frame .whoami-admin-search input { height: 40px; }
+
+.whoami-admin-list li { flex-wrap: wrap; padding: 4px 6px 4px 4px; gap: 6px; }
+.whoami-admin-list li.is-hidden { opacity: .62; }
+.viewport .game-frame .whoami-admin-entry {
+  flex: 1 1 220px; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 3px 6px;
+  border: 0; border-radius: 7px; background: transparent; color: inherit; text-align: left;
+}
+.viewport .game-frame .whoami-admin-entry:hover { background: rgba(255, 255, 255, .04); }
+.whoami-admin-chevron { flex: none; color: var(--gold); }
+.whoami-admin-thumb {
+  flex: none; width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden;
+  border: 1px dashed rgba(210, 176, 115, .35); border-radius: 8px; background: #0c0d12; color: #6f6a66;
+}
+.whoami-admin-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.whoami-admin-list .admin-row-actions { gap: 4px; margin-left: auto; }
+
+.viewport .game-frame .whoami-admin-modal { width: min(560px, 96%); max-height: calc(100% - 16px); overflow-y: auto; gap: 8px; }
+.viewport .game-frame .whoami-admin-modal h2 small { color: #9d968f; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; }
+.whoami-admin-fields { display: grid; gap: 6px; min-width: 0; }
+.viewport .game-frame .whoami-admin-modal .auth-field input { min-height: 44px; }
+.viewport .game-frame .whoami-admin-modal .admin-choice-row > button { min-height: 44px; }
+.viewport .game-frame .whoami-admin-modal .modal-actions > button { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 4px; }
+.viewport .game-frame .whoami-admin-modal > header { gap: 8px; flex-wrap: wrap; }
+.viewport .game-frame .whoami-admin-modal > header h2 { flex: 1 1 auto; min-width: 0; }
+.viewport .game-frame .whoami-admin-modal > header .modal-actions { margin: 0; flex: none; }
+.whoami-admin-entry-form { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; }
+.whoami-admin-picture { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.whoami-admin-picture small { color: #9d968f; font-size: 9.5px; line-height: 1.3; }
+.whoami-admin-preview {
+  width: 96px; height: 96px; display: grid; place-items: center; overflow: hidden;
+  border: 1px dashed rgba(210, 176, 115, .45); border-radius: 12px; background: #0c0d12; color: #77716b;
+}
+.whoami-admin-preview img { width: 100%; height: 100%; object-fit: cover; }
+.viewport .game-frame .whoami-admin-pick { position: relative; width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 8px; font-size: 10px; cursor: pointer; }
+.whoami-admin-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.whoami-admin-pick.is-busy { opacity: .7; }
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .viewport .game-frame .whoami-admin-modal { padding-top: 10px; padding-bottom: 10px; }
+  .whoami-admin-entry-form { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+  .whoami-admin-preview { width: 80px; height: 80px; }
+}
+
+@media (orientation: portrait) and (max-width: 560px) {
+  .whoami-admin-entry-form { grid-template-columns: 1fr; }
+  .whoami-admin-picture { grid-template-columns: 72px 1fr 1fr; align-items: center; text-align: left; }
+  .whoami-admin-preview { width: 72px; height: 72px; }
+  .whoami-admin-picture small { grid-column: 1 / -1; }
+}
+
+/* ---------- Lobby seats on narrow landscape phones (≤ 800 px wide, ≤ 500 px tall) ----------
+ * A seat is ~200 px wide there: "ХҮЛЭЭЖ БАЙНА" beside the name cut "Оюунчимэг" / "Болдбаатар" to "Оюунчи…".
+ * The status moves under the name, so the name gets the seat's whole width (the card keeps its 48 px). */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 800px) {
+  .viewport .game-frame .lobby-screen .player-grid .compact-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 8px;
+    row-gap: 1px;
+  }
+  .viewport .game-frame .lobby-screen .player-grid .compact-card > .avatar { grid-row: 1 / 3; align-self: center; }
+  .viewport .game-frame .lobby-screen .player-grid .compact-card .player-name { grid-column: 2; align-self: end; line-height: 1.15; }
+  .viewport .game-frame .lobby-screen .player-grid .compact-card > .player-status {
+    grid-column: 2; justify-self: start; align-self: start; margin: 0; font-size: 8.5px; line-height: 1.2; letter-spacing: .5px; white-space: nowrap;
+  }
+  .viewport .game-frame .lobby-screen .player-grid .compact-card.has-nameplate > .player-status { padding: 0 5px; }
+  .viewport .game-frame .lobby-screen .player-grid .player-card.is-bot .player-name { padding-right: 24px; }
+}
+
+/* ---------- Shop preview on short landscape phones ----------
+ * Stacked, a painted frame (112 px plus its 54 px wings above and below), the name, the text and the
+ * button needed ~360 px: CLOSE fell off a 340 px screen and sat on the edge of a 390 px one. Here the look
+ * goes on the left and the text with a full-size CLOSE on the right, and the dialog scrolls if it must. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .viewport .game-frame .shop-preview {
+    width: min(600px, 94%);
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 20px;
+    row-gap: 6px;
+    align-content: center;
+    justify-items: start;
+    text-align: left;
+  }
+  .viewport .game-frame .shop-preview > :first-child { grid-column: 1; grid-row: 1 / span 3; justify-self: center; align-self: center; }
+  .viewport .game-frame .shop-preview > :is(h2, p, .modal-actions) { grid-column: 2; margin: 0; }
+  .viewport .game-frame .shop-preview > h2 { align-self: end; }
+  .viewport .game-frame .shop-preview > .modal-actions { align-self: start; justify-content: flex-start; margin-top: 6px; }
+  .viewport .game-frame .shop-preview > .modal-actions > button { min-height: 44px; padding: 0 22px; }
+  .viewport .game-frame .shop-preview .shop-avatar.is-preview { width: 104px; height: 104px; margin: 14px; }
+  .viewport .game-frame .shop-preview .shop-avatar.is-preview.has-frame { margin: 22px; }
+  .viewport .game-frame .shop-preview .shop-avatar.is-preview:has(> .is-painted) { margin: 46px 40px; }
+  .viewport .game-frame .shop-preview .gift-preview { width: 150px; height: 130px; }
+  .viewport .game-frame .shop-preview .plate-preview.is-large { width: min(300px, 46vw); margin: 0; }
+  .viewport .game-frame .shop-preview .backdrop-preview.is-large { margin: 0; }
 }

@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { initialsOf } from '../supabase/functions/_shared/initials.ts';
+import { backdrop } from './backdrops';
 
-export function initialsOf(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || '??';
-}
+/** Two letters, the very rule the game server uses for seat initials, so a player looks alike everywhere. */
+export { initialsOf };
 
 /** Painted frames: a 512px image whose transparent hole is half its width, centred on the avatar. */
 const FRAME_IMAGES: Record<string, string> = {
@@ -24,7 +25,7 @@ const FRAME_IMAGES: Record<string, string> = {
 /*
  * Three tiers of looks:
  *   - plain (still, matte): sold for coins;
- *   - animated rings and borders: won by reaching ranks;
+ *   - animated rings and borders: legacy rewards (once won by ranking up; kept by their owners, no longer sold);
  *   - painted art: sold for diamonds (later also the season pass and limited offers).
  */
 
@@ -69,6 +70,16 @@ export function RowBorder({ borderKey }: { borderKey: string | null | undefined 
 }
 export const rowBorderClass = (key: string | null | undefined) => (key && BORDER_KEYS.includes(key) ? 'has-row-border' : '');
 
+/**
+ * The profile showcase in miniature: a small portrait card, gold-edged, with the backdrop's picture
+ * (see backdrops.ts) and whatever sits on it (usually an avatar) in the middle. Used by the player
+ * card, the shop, gifts and the Battle Pass; the profile screen puts the backdrop on its own showcase.
+ */
+export function BackdropCard({ backdropKey, className = '', children }: { backdropKey: string | null | undefined; className?: string; children?: ReactNode }) {
+  const look = backdrop(backdropKey);
+  return <span className={`backdrop-card ${look.className} ${className}`} style={look.style}>{children}</span>;
+}
+
 /** Plain rings (coins): still and matte. Two carry a pattern drawn as an image. */
 const PLAIN_FRAMES = ['frame-bronze', 'frame-silver', 'frame-brass', 'frame-wood', 'frame-leather', 'frame-double', 'frame-sky', 'frame-onyx', 'frame-khana', 'frame-ulzii', 'frame-season1'];
 /** Plain rings whose pattern is a picture laid into the ring band (see .frame-khana in theme.css). */
@@ -77,7 +88,7 @@ const RING_ART: Record<string, string> = {
   'frame-ulzii': '/assets/frames/plain/ulzii.svg',
   'frame-season1': '/assets/frames/plain/season1.svg',
 };
-/** Animated rings won by rank (frame-gold … frame-royal were sold before ranks gave them). */
+/** Animated rings: legacy rewards, worn by the players who already own them. */
 const ANIMATED_FRAMES = ['frame-gold', 'frame-neon', 'frame-ice', 'frame-fire', 'frame-blood', 'frame-royal', 'frame-smoke', 'frame-coins', 'frame-tycoon'];
 /** Every avatar frame the app can draw (see the frame-* styles in theme.css). */
 export const FRAME_KEYS = [...PLAIN_FRAMES, ...ANIMATED_FRAMES, ...Object.keys(FRAME_IMAGES)];

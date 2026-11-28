@@ -1,16 +1,14 @@
 /*
- * The game server and the board-game rules answer in Mongolian. In English mode these tables turn
+ * The game server answers in Mongolian. In English mode these tables turn
  * their messages into English; anything not listed is shown as it came.
  */
 const EXACT: Record<string, string> = {
   // Game server (supabase/functions/game).
   'Хүсэлтийн талбар буруу байна.': 'The request is invalid.',
   'Өрөөний код буруу байна.': 'The room code is invalid.',
-  'Нүд буруу байна.': 'That square is invalid.',
-  'Үнийн санал буруу байна.': 'That bid is invalid.',
-  'Арилжааны санал буруу байна.': 'That trade offer is invalid.',
   'Өрөө олдсонгүй.': 'Room not found.',
   'Тоглогчийн тоо буруу байна.': 'The number of players is invalid.',
+  'Энэ тоглоом серверт хараахан алга. Аппаа шинэчилнэ үү.': 'This game is not on the server yet. Please update the app.',
   'Өрөөний нууц үг хамгийн багадаа 4 тэмдэгт байна.': 'The room password needs at least 4 characters.',
   'Өрөөний код үүсгэж чадсангүй. Дахин оролдоно уу.': 'Could not create a room code. Please try again.',
   'Энэ өрөөнд тоглоом аль хэдийн эхэлсэн байна.': 'The game in this room has already started.',
@@ -21,19 +19,35 @@ const EXACT: Record<string, string> = {
   'Тоглоом аль хэдийн эхэлсэн.': 'The game has already started.',
   'Зөвхөн өрөөний эзэн тоглоом эхлүүлнэ.': 'Only the room host can start the game.',
   'Тоглоомд бот оролцохгүй. Ботуудыг хасна уу.': 'Bots cannot play this game. Please remove them.',
+  // Who Am I (game server and supabase/functions/_shared/whoAmIEngine.ts).
+  'Энэ үйлдэл энэ тоглоомд хамаарахгүй.': 'That move is not part of this game.',
+  'Буруу хариулт.': 'That answer is invalid.',
+  'Буруу санал.': 'That vote is invalid.',
+  'Зөвхөн өрөөний эзэн алгасна.': 'Only the room host can skip.',
+  'Одоо асуух шат биш.': 'It is not time to ask now.',
+  'Одоо бэлэн болох шат биш.': 'It is not time to get ready now.',
+  'Одоо таах шат биш.': 'It is not time to guess now.',
+  'Одоо хариулах шат биш.': 'It is not time to answer now.',
+  'Одоо шүүх шат биш.': 'It is not time to judge a guess now.',
+  'Одоо ээлж өгөх боломжгүй.': 'You cannot pass your turn now.',
+  'Та аль хэдийн дууссан.': 'You have already finished.',
+  'Та одоо санал өгөх боломжгүй.': 'You cannot vote right now.',
+  'Та энэ тоглоомд алга.': 'You are not in this game.',
+  'Таны ээлж биш.': 'It is not your turn.',
+  'Тоглоом дууссан.': 'The game is over.',
+  'Үл мэдэгдэх үйлдэл.': 'Unknown move.',
+  'Өөрийнхөө асуултад хариулахгүй.': 'You do not answer your own question.',
+  'Өөрийнхөө таамгийг шүүхгүй.': 'You do not judge your own guess.',
   'Тоглоом эхлээгүй байна.': 'The game has not started.',
   'Олон хүсэлт зэрэг ирлээ. Дахин оролдоно уу.': 'Too many requests at once. Please try again.',
   'Үйлдэл буруу байна.': 'That action is not allowed.',
-  'Энэ өрөөнд board game явагдаагүй байна.': 'There is no board game in this room.',
   'Зорилт буруу байна.': 'That target is invalid.',
   'Зөвхөн өрөөний эзэн дүрэм өөрчилнө.': 'Only the room host can change the rules.',
   'Тоглоом эхэлсэн үед дүрэм өөрчлөх боломжгүй.': 'The rules cannot change once the game has started.',
-  'Рэйтинг тоглолтын дүрэм тогтмол, өөрчлөх боломжгүй.': 'Ranked matches use fixed rules.',
   'Шийдвэр буруу байна.': 'That verdict is invalid.',
   'Зөвхөн өрөөний эзэн бот нэмнэ.': 'Only the room host can add bots.',
   'Энэ тоглоомд бот нэмэх боломжгүй.': 'Bots cannot be added to this game.',
   'Тоглоом эхэлсэн үед бот нэмэх боломжгүй.': 'Bots cannot be added once the game has started.',
-  'Рэйтинг өрөөнд бот нэмэх боломжгүй.': 'Bots cannot join ranked rooms.',
   'Өрөө дүүрсэн байна.': 'The room is full.',
   'Зөвхөн өрөөний эзэн бот хасна.': 'Only the room host can remove bots.',
   'Тоглоом эхэлсэн үед бот хасах боломжгүй.': 'Bots cannot be removed once the game has started.',
@@ -88,13 +102,13 @@ const EXACT: Record<string, string> = {
   'Хэт олон мессеж илгээлээ. Түр хүлээнэ үү.': 'Too many messages sent. Please wait a moment.',
   'Хэт олон урилга илгээлээ. Түр хүлээнэ үү.': 'Too many invitations sent. Please wait a moment.',
   'Хүсэлт олдсонгүй.': 'Request not found.',
-  'Цолны шагналыг бэлэглэх боломжгүй.': 'Rank rewards can\u2019t be gifted.',
-  'Цолны шагналыг онцлох санал болгох боломжгүй.': 'Rank rewards can\u2019t be featured offers.',
-  'Цолыг рэйтинг тоглолтод хожиж авна.': 'Titles are won in ranked matches.',
+  'Энэ гоёлыг бэлэглэх боломжгүй.': 'This look can\u2019t be gifted.',
+  'Хуучин шагналыг онцлох санал болгох боломжгүй.': 'Legacy rewards can\u2019t be featured offers.',
+  'Цолыг худалдаж авах боломжгүй.': 'Titles can\u2019t be bought.',
   'Шагнал олдсонгүй.': 'Reward not found.',
   'Энэ бараа танд аль хэдийн байгаа.': 'You already have this item.',
   'Энэ гоёл одоогоор худалдаанд гараагүй байна.': 'This look is not for sale right now.',
-  'Энэ гоёлыг рэйтинг тоглолтод цол ахиж авна.': 'This look is won by ranking up in ranked matches.',
+  'Энэ бараа танд алга.': 'You don\u2019t own this item.',
   'Энэ санал дууссан байна.': 'This offer has ended.',
   'Энэ улирал идэвхгүй байна.': 'This season is not active.',
   'Энэ шагналыг аль хэдийн авсан.': 'You already claimed this reward.',
@@ -111,76 +125,35 @@ const EXACT: Record<string, string> = {
   'Өөрийнхөө эрхийг өөрчлөх боломжгүй.': 'You can\u2019t change your own role.',
   'Өөртөө бэлэг илгээх боломжгүй.': 'You can\u2019t send a gift to yourself.',
   'Өөртөө найзын хүсэлт илгээх боломжгүй.': 'You can\u2019t send a friend request to yourself.',
-  // Board-game rules (shared Monopoly engine).
-  'Зөвхөн өөрийн газар дээр байшин барина.': 'You can only build on your own property.',
-  'Эхлээд нэг өнгийн бүх газрыг эзэмшинэ үү.': 'Own every property of that colour first.',
-  'Барьцаалсан газартай бүлэгт барих боломжгүй.': 'You cannot build in a group with a mortgaged property.',
-  'Энэ газар бүрэн баригдсан.': 'This property is fully built.',
-  'Байшинг бүлгийн газруудад жигд барина.': 'Build evenly across the group.',
-  'Банкинд жуулчны бааз дууссан.': 'The bank has no ger camps left.',
-  'Банкинд гэр дууссан.': 'The bank has no gers left.',
-  'Мөнгө хүрэлцэхгүй байна.': 'You don’t have enough money.',
-  'Тоглоом дууссан.': 'The game is over.',
-  'Арилжааны хариуг хүлээж байна.': 'Waiting for an answer to the trade.',
-  'Дуудлага худалдаа явагдаж байна.': 'An auction is in progress.',
-  'Таны ээлж биш байна.': 'It’s not your turn.',
-  'Арилжаанд хоёр тал тоглоомд байх ёстой.': 'Both sides of a trade must still be in the game.',
-  'Өөртэйгөө арилжаа хийх боломжгүй.': 'You cannot trade with yourself.',
-  'Арилжааны дүн буруу байна.': 'The trade amount is invalid.',
-  'Санал хоосон байна.': 'The offer is empty.',
-  'Шоронгийн карт хүрэлцэхгүй байна.': 'Not enough jail cards.',
-  'Нэг газрыг давхар оруулсан байна.': 'The same property is listed twice.',
-  'Самбар шинэчлэгдсэн тул энэ тоглолт дууслаа. Шинээр эхлүүлнэ үү.': 'The board was updated, so this game has ended. Please start a new one.',
-  'Та энэ тоглоомд оролцохгүй байна.': 'You are not in this game.',
-  'Дуудлага худалдаа явагдаагүй байна.': 'There is no auction right now.',
-  'Таны үнэ хаях ээлж биш байна.': 'It’s not your turn to bid.',
-  'Хүлээгдэж буй арилжаа алга.': 'There is no pending trade.',
-  'Зөвхөн санал тавьсан хүн цуцална.': 'Only the player who made the offer can withdraw it.',
-  'Энэ санал танд ирээгүй.': 'This offer was not made to you.',
-  'Одоо шоо хаях боломжгүй.': 'You can’t roll right now.',
-  'Одоо худалдаж авах боломжгүй.': 'You can’t buy right now.',
-  'Одоо алгасах зүйл алга.': 'There is nothing to skip right now.',
-  'Эхлээд газрыг авах эсвэл алгасна уу.': 'Buy the property or pass first.',
-  'Эхлээд шоо хаяна уу.': 'Roll the dice first.',
-  'Одоо торгууль төлөх шаардлагагүй.': 'You don’t need to pay a fine now.',
-  'Одоо шоронгийн карт хэрэглэх шаардлагагүй.': 'You don’t need a jail card now.',
-  'Танд шоронгоос гарах карт алга.': 'You have no get-out-of-jail card.',
-  'Зарах байшин алга.': 'There are no buildings to sell.',
-  'Байшинг бүлгийн газруудаас жигд зарна.': 'Sell evenly across the group.',
-  'Банкинд 4 гэр үлдээгүй тул баазыг гэр болгож задлах боломжгүй.': 'The bank doesn’t have 4 gers left, so the camp can’t be broken up.',
-  'Энэ өрөөнд барьцаа хаалттай.': 'Mortgages are off in this room.',
-  'Энэ газрыг барьцаалах боломжгүй.': 'This property can’t be mortgaged.',
-  'Эхлээд бүлгийн байшингуудыг зарна уу.': 'Sell the group’s buildings first.',
-  'Энэ газар барьцаанд байхгүй.': 'This property is not mortgaged.',
-  'Өөр арилжааны хариуг хүлээж байна. Түр хүлээнэ үү.': 'Another trade is waiting for an answer. Please wait.',
-  'Газар худалдан авах эсвэл дуудлага худалдааны үед арилжаа санал болгох боломжгүй.': 'You can’t propose trades while buying a property or during an auction.',
+  // Who Am I content (20261120_whoami_content.sql, admin panel).
+  'Нэр 1–40 тэмдэгт байх ёстой.': 'A name must be 1\u201340 characters.',
+  'Англи нэр 1–40 тэмдэгт байх ёстой.': 'An English name must be 1\u201340 characters.',
+  'Өөр нэр 40 тэмдэгтээс урт байж болохгүй.': 'An alternative name can be at most 40 characters.',
+  'Өөр нэр 8-аас олон байж болохгүй.': 'At most 8 alternative names.',
+  'Ийм нэртэй ангилал аль хэдийн байна.': 'A category with this name already exists.',
+  'Ангилал олдсонгүй.': 'Category not found.',
+  'Дүр олдсонгүй.': 'Entry not found.',
+  'Үндсэн ангиллыг устгах боломжгүй. Нууж болно.': 'Built-in categories can\u2019t be deleted. You can hide them.',
+  'Үндсэн дүрийг устгах боломжгүй. Нууж болно.': 'Built-in entries can\u2019t be deleted. You can hide them.',
+  'Зургийн нэр буруу байна.': 'The picture file name is invalid.',
+  'Зураг олдсонгүй. Дахин хуулна уу.': 'The picture was not found. Please upload it again.',
+  'Би хэн бэ: сонгосон ангилалд хангалттай дүр алга.': 'Who Am I: the chosen categories don\u2019t have enough entries.',
+  'Би хэн бэ: 3–10 тоглогч хэрэгтэй.': 'Who Am I needs 3\u201310 players.',
 };
 
 const PATTERNS: Array<[RegExp, (...groups: string[]) => string]> = [
   [/^Өдрийн бонусыг (\d+) цагийн дараа дахин авна\.$/, (hours) => `You can claim the daily bonus again in ${hours} hours.`],
   [/^Тоглоом эхлүүлэхэд дор хаяж (\d+) тоглогч хэрэгтэй\.$/, (count) => `At least ${count} players are needed to start.`],
   [/^Бэлэн болоогүй: (.+)$/, (names) => `Not ready yet: ${names}`],
+  [/^Давхардсан нэр: «(.+)» нь «(.+)» дүрд аль хэдийн байна\.$/, (name, other) => `Duplicate name: \u00ab${name}\u00bb is already used by \u00ab${other}\u00bb.`],
   [/^Таны бүртгэл (.+) \(UTC\) хүртэл хаагдсан байна\.(?: Шалтгаан: (.+))?$/, (until, reason) => `Your account is banned until ${until} (UTC).${reason ? ` Reason: ${reason}` : ''}`],
   [/^Таны бүртгэл бүрмөсөн хаагдсан байна\.(?: Шалтгаан: (.+))?$/, (reason) => `Your account is banned permanently.${reason ? ` Reason: ${reason}` : ''}`],
-  [/^(.+)-д (\d+₮) алга\.$/, (name, amount) => `${name} doesn’t have ${amount}.`],
-  [/^Хамгийн багадаа (\d+₮) хаяна\.$/, (amount) => `Bid at least ${amount}.`],
-  [/^Нэг ээлжид (\d+)-аас олон санал тавих боломжгүй\.$/, (count) => `You can’t make more than ${count} offers in one turn.`],
 ];
-
-/** Extra translators added by other modules (the board game adds ones that know its square names). */
-const extra: Array<(message: string) => string | null> = [];
-export function addServerTranslator(translate: (message: string) => string | null) {
-  extra.push(translate);
-}
 
 /** English for a message from the server; unknown messages come back unchanged. */
 export function serverMessageInEnglish(message: string): string {
   const exact = EXACT[message];
   if (exact) return exact;
-  for (const translate of extra) {
-    const result = translate(message);
-    if (result) return result;
-  }
   for (const [pattern, build] of PATTERNS) {
     const match = message.match(pattern);
     if (match) return build(...match.slice(1));

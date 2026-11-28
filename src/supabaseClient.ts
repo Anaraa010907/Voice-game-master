@@ -32,8 +32,6 @@ export type PublicProfile = {
   registration_method: 'email' | 'phone';
   created_at: string;
   is_verified: boolean;
-  rank_name: string;
-  rank_points: number;
   player_level: number;
   total_matches: number;
   wins: number;
@@ -49,16 +47,7 @@ export type PublicProfile = {
   nameplate_key?: string | null;
   player_no?: number;
   border_key?: string | null;
+  /** The picture behind the avatar on the profile showcase and the player card (see backdrops.ts). */
+  backdrop_key?: string | null;
 };
 
-export type RatingChange = {
-  id: number;
-  match_id: string;
-  outcome: 'win' | 'loss' | 'draw';
-  rp_change: number;
-  rank_points_before: number;
-  rank_points_after: number;
-  previous_rank: string;
-  new_rank: string;
-  created_at: string;
-};
