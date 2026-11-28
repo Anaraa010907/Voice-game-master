@@ -1,25 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { supabase } from './supabaseClient';
+import { regionalFunction, supabase } from './supabaseClient';
 import { translateMessage } from './i18n';
 import type { PrivateGameView, PublicGameView } from './gameEngine';
 
+import { t } from './lang.ts';
 /** How a toast looks: errors red, confirmations green, everything else neutral. */
 export type NoticeTone = 'info' | 'success' | 'error';
 export type NotifyFn = (text: string, tone?: NoticeTone) => void;
 
-export type RoomInfo = { room_code: string; name: string; host_id: string; max_players: number; is_private: boolean; status: 'lobby' | 'playing' | 'finished'; game_type?: 'mafia' | 'monopoly'; settings?: Record<string, unknown> | null };
-export type ListedRoom = { roomCode: string; name: string; players: number; maxPlayers: number; hostName: string; joined: boolean };
-export type RoomSeat = { user_id: string; seat: number; display_name: string; color: string; ready: boolean; avatar_url?: string | null; is_bot?: boolean };
+export type RoomInfo = { room_code: string; name: string; host_id: string; max_players: number; is_private: boolean; status: 'lobby' | 'playing' | 'finished'; game_type?: 'mafia' | 'monopoly'; settings?: Record<string, unknown> | null; ranked?: boolean; language?: 'mn' | 'en' };
+export type ListedRoom = { roomCode: string; name: string; players: number; maxPlayers: number; hostName: string; joined: boolean; ranked?: boolean };
+export type RoomSeat = { user_id: string; seat: number; display_name: string; color: string; ready: boolean; avatar_url?: string | null; is_bot?: boolean; frame_key?: string | null; nameplate_key?: string | null; border_key?: string | null };
 
 /**
  * Calls an Edge Function on the same Supabase project the app signs in to, with the player's
  * session attached. Returns the data or throws the server's (translated) error message.
  */
 export async function invokeFunction<T>(name: 'game' | 'livekit-voice', body: Record<string, unknown>): Promise<T> {
-  if (!supabase) throw new Error('Сервер тохируулагдаагүй байна. .env.local файлыг шалгана уу.');
-  const { data, error } = await supabase.functions.invoke(name, { body });
+  if (!supabase) throw new Error(t('Сервер тохируулагдаагүй байна. .env.local файлыг шалгана уу.', 'The server is not set up. Check the .env.local file.'));
+  const { data, error } = await supabase.functions.invoke(regionalFunction(name), { body });
   if (error) {
-    let message = 'Сервертэй холбогдож чадсангүй. Дахин оролдоно уу.';
+    let message = t('Сервертэй холбогдож чадсангүй. Дахин оролдоно уу.', 'Could not reach the server. Please try again.');
     const response = (error as { context?: Response }).context;
     if (response && typeof response.json === 'function') {
       try {
@@ -50,13 +51,13 @@ export function useRoom(roomCode: string | null) {
   const reload = useCallback(async () => {
     if (!supabase || !roomCode) return;
     const [roomResult, seatResult] = await Promise.all([
-      supabase.from('game_rooms').select('room_code,name,host_id,max_players,is_private,status,game_type,settings').eq('room_code', roomCode).maybeSingle(),
+      supabase.from('game_rooms').select('room_code,name,host_id,max_players,is_private,status,game_type,settings,ranked,language').eq('room_code', roomCode).maybeSingle(),
       supabase.from('game_room_players').select('*').eq('room_code', roomCode).order('seat'),
     ]);
     const failure = roomResult.error ?? seatResult.error;
     if (failure) {
       // Keep the last good state; surface the problem instead of spinning on "connecting" forever.
-      setError('Өрөөний мэдээллийг уншиж чадсангүй. Сервер шинэчлэгдээгүй байж магадгүй.');
+      setError(t('Өрөөний мэдээллийг уншиж чадсангүй. Сервер шинэчлэгдээгүй байж магадгүй.', 'Could not read the room. The server may not be updated yet.'));
       setLoaded(true);
       return;
     }

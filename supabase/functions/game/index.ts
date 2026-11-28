@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import {
-  MIN_PLAYERS, allNightActionsSubmitted, allRevealReady, allVerdictsSubmitted, allVotesSubmitted, createInitialGame, finishDay, markRevealReady,
+  MIN_PLAYERS, allNightActionsSubmitted, allReady, allVerdictsSubmitted, allVotesSubmitted, createInitialGame, finishDay, markReady, markRevealReady,
   openDiscussion, privateView, publicView, recordVerdict, recordVote, removePlayer, resolveNight, resolveTrial, resolveVoting, sanitizeMafiaSettings,
   startNight, startVoting, submitNightAction, type GameEngineState, type MafiaSettings, type Verdict, type VoteChoice,
 } from '../_shared/gameEngine.ts';
@@ -9,6 +9,7 @@ import {
   type MonopolyAction, type MonopolySettings, type MonopolyState,
 } from '../_shared/monopolyEngine.ts';
 import { BOT_STEP_SECONDS, boardBotToMove, mafiaBotsAct, monopolyBotStep, nextBotName } from '../_shared/bots.ts';
+import { RANK_POINTS, boardRankDelta, mafiaRankDelta } from '../_shared/ranks.ts';
 import { isAllowedOrigin } from '../_shared/voiceRequest.ts';
 import type { VoicePhase } from '../_shared/voicePolicy.ts';
 
@@ -19,7 +20,7 @@ import type { VoicePhase } from '../_shared/voicePolicy.ts';
  */
 
 type GameType = 'mafia' | 'monopoly';
-type Room = { room_code: string; name: string; host_id: string; max_players: number; is_private: boolean; status: 'lobby' | 'playing' | 'finished'; game_type: GameType; settings?: Partial<MafiaSettings> | Partial<MonopolySettings> | null };
+type Room = { room_code: string; name: string; host_id: string; max_players: number; is_private: boolean; status: 'lobby' | 'playing' | 'finished'; game_type: GameType; settings?: Partial<MafiaSettings> | Partial<MonopolySettings> | null; ranked?: boolean };
 /** The stored engine also carries the match id used to record win/loss statistics exactly once. */
 type StoredGame = GameEngineState & { matchId?: string };
 type StoredBoard = MonopolyState & { matchId?: string };
@@ -36,8 +37,8 @@ const BOARD_TRADE_SECONDS = 30;
 const BOARD_ACTIONS = ['roll', 'buy', 'decline', 'end', 'pay-jail', 'use-card', 'build', 'sell', 'mortgage', 'unmortgage', 'bid', 'pass', 'propose', 'accept', 'reject', 'cancel-trade'];
 const TILE_ACTIONS = ['build', 'sell', 'mortgage', 'unmortgage'];
 const LISTED_LOBBY_HOURS = 6;
-/** Which games let the host fill seats with bots. Mafia bots are a testing aid: set mafia to false to remove them. */
-const BOTS_ALLOWED: Record<GameType, boolean> = { mafia: true, monopoly: true };
+/** Which games let the host fill seats with bots (never in ranked rooms). Mafia is played by people only for now. */
+const BOTS_ALLOWED: Record<GameType, boolean> = { mafia: false, monopoly: true };
 type Seat = { user_id: string; seat: number; display_name: string; color: string; ready: boolean; avatar_url?: string | null; is_bot?: boolean };
 type Body = Record<string, unknown>;
 
@@ -143,8 +144,13 @@ function boardAction(move: string, body: Body): MonopolyAction {
 }
 
 /** Validated room rules for this kind of game. */
-function roomSettings(type: GameType, input: unknown) {
-  return type === 'monopoly' ? sanitizeMonopolySettings(input) : sanitizeMafiaSettings(input);
+/**
+ * Ranked rooms play fixed rules so every ranked game is alike: the board game goes on until
+ * everyone else is bankrupt, and Mafia uses the standard roles and timers.
+ */
+function roomSettings(type: GameType, input: unknown, ranked = false) {
+  if (type === 'monopoly') return ranked ? sanitizeMonopolySettings({ rounds: null }) : sanitizeMonopolySettings(input);
+  return ranked ? sanitizeMafiaSettings({ mode: 'classic', discussion: 'normal' }) : sanitizeMafiaSettings(input);
 }
 
 function deadlineFor(state: AnyGame): string | null {
@@ -192,7 +198,8 @@ function advance(state: GameEngineState): GameEngineState {
 
 /** Skips waiting when everyone who must act already has. */
 function settle(state: GameEngineState): GameEngineState {
-  if (state.phase === 'Role Reveal' && allRevealReady(state)) return advance(state);
+  // Role card read, morning report, discussion, revealed ballot: everyone tapped done.
+  if (allReady(state)) return advance(state);
   if (state.phase === 'Night' && !state.nightResolved && allNightActionsSubmitted(state)) return advance(state);
   if (state.phase === 'Voting' && !state.votesRevealed && (state.trial ? allVerdictsSubmitted(state) : allVotesSubmitted(state))) return advance(state);
   return state;
@@ -215,6 +222,8 @@ const voicePhase = (state: AnyGame): VoicePhase => isBoard(state)
   : state.phase === 'Role Reveal' ? 'role-reveal' : state.phase.toLowerCase() as VoicePhase;
 const isFinished = (state: AnyGame) => isBoard(state) ? state.phase === 'finished' : state.phase === 'Results';
 const gameType = (value: unknown): GameType => GAME_TYPES.includes(value as GameType) ? value as GameType : 'mafia';
+/** Rooms are split into language pools so strangers in a voice room can talk; older apps send no language and are Mongolian. */
+const roomLanguage = (value: unknown): 'mn' | 'en' => value === 'en' ? 'en' : 'mn';
 
 class GameServer {
   constructor(private admin: SupabaseClient, private userId: string) {}
@@ -254,7 +263,9 @@ class GameServer {
     const maxPlayers = Number(body.maxPlayers);
     if (!ROOM_SIZES[type].includes(maxPlayers)) throw new GameError(400, 'Тоглогчийн тоо буруу байна.');
     // Public rooms appear in the room list; private rooms are joined by code only (optionally with a password).
-    const isPrivate = body.isPublic === true ? false : body.isPrivate !== false;
+    // Ranked rooms are always public: points count only at open tables with real people.
+    const ranked = body.ranked === true;
+    const isPrivate = ranked ? false : body.isPublic === true ? false : body.isPrivate !== false;
     const password = isPrivate ? text(body, 'password', 32, false) : '';
     if (password && password.length < 4) throw new GameError(400, 'Өрөөний нууц үг хамгийн багадаа 4 тэмдэгт байна.');
     const me = await this.profile();
@@ -262,7 +273,7 @@ class GameServer {
 
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const roomCodeValue = roomCode();
-      const { error } = await this.admin.from('game_rooms').insert({ room_code: roomCodeValue, name, host_id: this.userId, max_players: maxPlayers, is_private: isPrivate, game_type: type, settings: roomSettings(type, body.settings) });
+      const { error } = await this.admin.from('game_rooms').insert({ room_code: roomCodeValue, name, host_id: this.userId, max_players: maxPlayers, is_private: isPrivate, game_type: type, settings: roomSettings(type, body.settings, ranked), ranked, language: roomLanguage(body.language) });
       if (error?.code === '23505') continue;
       if (error) throw error;
       const seat: Seat = { user_id: this.userId, seat: 1, display_name: me.name, color: me.color, ready: true, avatar_url: me.url };
@@ -298,7 +309,9 @@ class GameServer {
     const { data: secret } = await this.admin.from('game_states').select('password_hash').eq('room_code', roomCodeValue).maybeSingle();
     if (secret?.password_hash) {
       const password = typeof body.password === 'string' ? body.password : '';
-      if (await hashPassword(roomCodeValue, password) !== secret.password_hash) throw new GameError(403, 'Өрөөний нууц үг таарахгүй байна.');
+      if (await hashPassword(roomCodeValue, password) !== secret.password_hash && !(await this.invitedTo(roomCodeValue, seats))) {
+        throw new GameError(403, 'Өрөөний нууц үг таарахгүй байна.');
+      }
     }
     const me = await this.profile();
     const taken = new Set(seats.map((seat) => seat.seat));
@@ -311,6 +324,14 @@ class GameServer {
     await this.addVoiceMember(roomCodeValue, seat, false);
     await this.touchRoom(roomCodeValue);
     return { roomCode: roomCodeValue };
+  }
+
+  /** A friend seated in the room invited me within the last hour: the invite stands in for the password. */
+  private async invitedTo(roomCode: string, seats: Seat[]) {
+    const since = new Date(Date.now() - 3600_000).toISOString();
+    const { data } = await this.admin.from('direct_messages').select('sender').eq('recipient', this.userId).eq('kind', 'invite')
+      .eq('room_code', roomCode).gte('created_at', since).limit(20);
+    return ((data ?? []) as Array<{ sender: string }>).some((invite) => seats.some((seat) => seat.user_id === invite.sender));
   }
 
   async requireSeat(roomCode: string) {
@@ -342,7 +363,7 @@ class GameServer {
       // Leaving a live game counts as a loss, recorded first so the final tally cannot turn it into a win.
       const { data: stored } = await this.admin.from('game_states').select('engine').eq('room_code', roomCodeValue).maybeSingle();
       const game = stored?.engine as AnyGame | null;
-      if (game && !isFinished(game)) await this.recordOutcome(this.userId, 'loss', game.matchId);
+      if (game && !isFinished(game)) await this.recordOutcome(room, this.userId, 'loss', game.matchId, RANK_POINTS.leave);
       // If the leaver was the last one the phase was waiting on, the game moves on right away.
       await this.mutate(roomCodeValue, (state) => isBoard(state) ? removeMonopolyPlayer(state, mine.seat) : progress(removePlayer(state, mine.seat)));
     }
@@ -375,6 +396,7 @@ class GameServer {
     const seats = await this.seats(roomCodeValue);
     const minimum = MIN_SEATS[room.game_type ?? 'mafia'];
     if (seats.length < minimum) throw new GameError(409, `Тоглоом эхлүүлэхэд дор хаяж ${minimum} тоглогч хэрэгтэй.`);
+    if ((room.ranked || !BOTS_ALLOWED[room.game_type ?? 'mafia']) && seats.some((seat) => seat.is_bot)) throw new GameError(409, 'Тоглоомд бот оролцохгүй. Ботуудыг хасна уу.');
     const notReady = seats.filter((seat) => seat.user_id !== room.host_id && !seat.ready);
     if (notReady.length) throw new GameError(409, `Бэлэн болоогүй: ${notReady.map((seat) => seat.display_name).join(', ')}`);
 
@@ -388,8 +410,8 @@ class GameServer {
       bot: seat.is_bot === true,
     }));
     const engine: AnyGame = room.game_type === 'monopoly'
-      ? { ...createMonopolyGame(people, secureRandom, sanitizeMonopolySettings(room.settings)), matchId: crypto.randomUUID() }
-      : { ...createInitialGame(people, undefined, secureRandom, sanitizeMafiaSettings(room.settings)), matchId: crypto.randomUUID() };
+      ? { ...createMonopolyGame(people, secureRandom, roomSettings('monopoly', room.settings, room.ranked) as MonopolySettings), matchId: crypto.randomUUID() }
+      : { ...createInitialGame(people, undefined, secureRandom, roomSettings('mafia', room.settings, room.ranked) as MafiaSettings), matchId: crypto.randomUUID() };
     await this.admin.from('game_private').delete().eq('room_code', roomCodeValue);
     const { error } = await this.admin.from('game_states').update({ engine, version: 1, updated_at: new Date().toISOString() }).eq('room_code', roomCodeValue);
     if (error) throw error;
@@ -415,7 +437,7 @@ class GameServer {
       if (writeError) throw writeError;
       if (!written?.length) continue;
       await this.publish(roomCode, next, seats, data.version + 1, current);
-      if (isFinished(next) && !isFinished(current)) await this.recordResults(next, seats);
+      if (isFinished(next) && !isFinished(current)) await this.recordResults(roomCode, next, seats);
       return next;
     }
     throw new GameError(409, 'Олон хүсэлт зэрэг ирлээ. Дахин оролдоно уу.');
@@ -476,20 +498,27 @@ class GameServer {
     }
   }
 
-  /** Adds the win or loss to the player's profile statistics. Idempotent per match and player. */
-  async recordOutcome(userId: string, outcome: 'win' | 'loss', matchId?: string) {
+  /**
+   * Adds the win or loss to the player's statistics and, in a ranked room, moves their rank for this
+   * game by `delta` points (see _shared/ranks.ts). Idempotent per match and player.
+   */
+  async recordOutcome(room: Room, userId: string, outcome: 'win' | 'loss', matchId: string | undefined, delta: number) {
     if (!matchId) return;
-    const { error } = await this.admin.rpc('process_verified_competitive_match', {
-      p_match_id: matchId, p_user_id: userId, p_outcome: outcome, p_match_completed: true, p_match_valid: true,
+    const { error } = await this.admin.rpc('record_game_result', {
+      p_match_id: matchId, p_user_id: userId, p_game_type: room.game_type ?? 'mafia', p_room_code: room.room_code,
+      p_outcome: outcome, p_ranked: room.ranked === true, p_delta: delta,
     });
-    if (error) console.error('stats update failed', error);
+    if (error) console.error('result update failed', error);
   }
 
-  async recordResults(state: AnyGame, seats: Seat[]) {
+  async recordResults(roomCode: string, state: AnyGame, seats: Seat[]) {
+    const room = await this.room(roomCode);
     if (isBoard(state)) {
       for (const seat of seats) {
-        if (seat.is_bot || !state.players.some((entry) => entry.id === seat.seat)) continue;
-        await this.recordOutcome(seat.user_id, state.winner === seat.seat ? 'win' : 'loss', state.matchId);
+        const entry = state.players.find((candidate) => candidate.id === seat.seat);
+        if (seat.is_bot || !entry) continue;
+        const won = state.winner === seat.seat;
+        await this.recordOutcome(room, seat.user_id, won ? 'win' : 'loss', state.matchId, boardRankDelta(won, entry.bankrupt));
       }
       return;
     }
@@ -499,20 +528,21 @@ class GameServer {
       if (!secret || seat.is_bot) continue;
       // The Jester only ever wins alone; town and Mafia win as teams.
       const won = state.winner === 'Jester' ? secret.role === 'Jester' : secret.team !== 'wildcard' && (state.winner === 'Mafia') === (secret.team === 'mafia');
-      await this.recordOutcome(seat.user_id, won ? 'win' : 'loss', state.matchId);
+      const alive = state.publicPlayers.find((player) => player.id === seat.seat)?.alive ?? false;
+      await this.recordOutcome(room, seat.user_id, won ? 'win' : 'loss', state.matchId, mafiaRankDelta(won, alive));
     }
   }
 
-  /** Open public lobbies that still have a free seat, fullest first. */
+  /** Open public lobbies of one language pool that still have a free seat, fullest first. */
   async list(body: Body = {}) {
     const type = gameType(body.gameType);
     const since = new Date(Date.now() - LISTED_LOBBY_HOURS * 3600 * 1000).toISOString();
     const { data: rooms, error } = await this.admin.from('game_rooms')
-      .select('room_code,name,host_id,max_players,updated_at')
-      .eq('status', 'lobby').eq('is_private', false).eq('game_type', type).gte('updated_at', since)
+      .select('room_code,name,host_id,max_players,updated_at,ranked')
+      .eq('status', 'lobby').eq('is_private', false).eq('game_type', type).eq('language', roomLanguage(body.language)).gte('updated_at', since)
       .order('updated_at', { ascending: false }).limit(50);
     if (error) throw error;
-    type ListedRow = { room_code: string; name: string; host_id: string; max_players: number };
+    type ListedRow = { room_code: string; name: string; host_id: string; max_players: number; ranked?: boolean };
     type SeatedRow = { room_code: string; user_id: string; display_name: string };
     const roomRows = (rooms ?? []) as ListedRow[];
     const codes = roomRows.map((room) => room.room_code);
@@ -527,6 +557,7 @@ class GameServer {
         name: room.name,
         players: seated.length,
         maxPlayers: room.max_players,
+        ranked: room.ranked === true,
         hostName: seated.find((player) => player.user_id === room.host_id)?.display_name ?? '—',
         joined: seated.some((player) => player.user_id === this.userId),
       };
@@ -538,7 +569,9 @@ class GameServer {
   /** Joins the public lobby closest to starting. */
   async quick(body: Body = {}) {
     const { rooms } = await this.list(body);
-    const pick = rooms.find((room) => room.players < room.maxPlayers && !room.joined);
+    // From the ranking screen a player looks for a ranked table first.
+    const open = rooms.filter((room) => room.players < room.maxPlayers && !room.joined);
+    const pick = (body.ranked === true ? open.find((room) => room.ranked) : undefined) ?? open[0];
     if (!pick) return { roomCode: null };
     return this.join({ roomCode: pick.roomCode });
   }
@@ -593,12 +626,28 @@ class GameServer {
     return { ok: true };
   }
 
+  /** A player is done with the current waiting step; once everyone is, the game moves on. */
+  async done(body: Body) {
+    const roomCodeValue = code(body);
+    const { mine } = await this.requireSeat(roomCodeValue);
+    let failure = '';
+    await this.mutate(roomCodeValue, (state) => {
+      if (isBoard(state)) return state;
+      const result = markReady(state, mine.seat);
+      failure = result.error ?? '';
+      return result.error ? state : progress(result.state);
+    });
+    if (failure) throw new GameError(409, failure);
+    return { ok: true };
+  }
+
   /** Host-only, in the lobby: the room rules (Mafia: mode, roles, reveal, ballots, discussion; board game: round limit). */
   async settings(body: Body) {
     const roomCodeValue = code(body);
     const room = await this.room(roomCodeValue);
     if (room.host_id !== this.userId) throw new GameError(403, 'Зөвхөн өрөөний эзэн дүрэм өөрчилнө.');
     if (room.status !== 'lobby') throw new GameError(409, 'Тоглоом эхэлсэн үед дүрэм өөрчлөх боломжгүй.');
+    if (room.ranked) throw new GameError(409, 'Рэйтинг тоглолтын дүрэм тогтмол, өөрчлөх боломжгүй.');
     const settings = roomSettings(room.game_type ?? 'mafia', body.settings);
     await this.touchRoom(roomCodeValue, { settings });
     return { settings };
@@ -643,7 +692,8 @@ class GameServer {
     if (room.status !== 'playing') return { ok: true };
     const { data: pub } = await this.admin.from('game_public').select('deadline').eq('room_code', roomCodeValue).maybeSingle();
     const expired = pub?.deadline ? Date.parse(pub.deadline) <= Date.now() + 500 : false;
-    const hostSkip = body.skip === true && room.host_id === this.userId;
+    // In a ranked game the clock alone moves the game on: the host cannot cut a phase short.
+    const hostSkip = body.skip === true && room.host_id === this.userId && room.ranked !== true;
     await this.mutate(roomCodeValue, (state) => {
       // On a bot's turn the bot plays a real step; for a human who ran out of time the safe default is taken.
       if (isBoard(state)) return !expired ? state : boardBotToMove(state) ? monopolyBotStep(state, secureRandom) : autoPlay(state, secureRandom);
@@ -661,6 +711,7 @@ class GameServer {
     if (room.host_id !== this.userId) throw new GameError(403, 'Зөвхөн өрөөний эзэн бот нэмнэ.');
     if (!BOTS_ALLOWED[room.game_type ?? 'mafia']) throw new GameError(409, 'Энэ тоглоомд бот нэмэх боломжгүй.');
     if (room.status !== 'lobby') throw new GameError(409, 'Тоглоом эхэлсэн үед бот нэмэх боломжгүй.');
+    if (room.ranked) throw new GameError(409, 'Рэйтинг өрөөнд бот нэмэх боломжгүй.');
     const seats = await this.seats(roomCodeValue);
     if (seats.length >= room.max_players) throw new GameError(409, 'Өрөө дүүрсэн байна.');
     const taken = new Set(seats.map((seat) => seat.seat));
@@ -730,10 +781,16 @@ function banMessage(ban: { reason: string; banned_until: string | null }) {
 class AdminTools {
   constructor(private admin: SupabaseClient, private userId: string) {}
 
-  private async requireAdmin() {
-    const { data, error } = await this.admin.from('admin_users').select('user_id').eq('user_id', this.userId).maybeSingle();
+  /** 'admin' or 'moderator'; anyone else is refused. Moderators may ban and unban, admins may do everything. */
+  private async requireStaff(adminOnly = false) {
+    const { data, error } = await this.admin.from('admin_users').select('role').eq('user_id', this.userId).maybeSingle();
     if (error) throw error;
-    if (!data) throw new GameError(403, 'Зөвхөн админ хийх боломжтой.');
+    if (!data) throw new GameError(403, 'Зөвхөн админ, модератор хийх боломжтой.');
+    if (adminOnly && data.role !== 'admin') throw new GameError(403, 'Зөвхөн админ хийх боломжтой.');
+  }
+
+  private requireAdmin() {
+    return this.requireStaff(true);
   }
 
   private target(body: Body) {
@@ -747,11 +804,11 @@ class AdminTools {
   }
 
   async ban(body: Body) {
-    await this.requireAdmin();
+    await this.requireStaff();
     const target = this.target(body);
     if (target === this.userId) throw new GameError(400, 'Өөрийгөө хаах боломжгүй.');
-    const { data: otherAdmin } = await this.admin.from('admin_users').select('user_id').eq('user_id', target).maybeSingle();
-    if (otherAdmin) throw new GameError(400, 'Админыг хаах боломжгүй.');
+    const { data: otherStaff } = await this.admin.from('admin_users').select('user_id').eq('user_id', target).maybeSingle();
+    if (otherStaff) throw new GameError(400, 'Админ, модераторыг хаах боломжгүй. Эхлээд эрхийг нь хасна уу.');
     const hours = Number(body.hours);
     if (!BAN_HOURS.includes(hours)) throw new GameError(400, 'Хаах хугацаа буруу байна.');
     const reason = (typeof body.reason === 'string' ? body.reason : '').trim().slice(0, 200);
@@ -774,7 +831,7 @@ class AdminTools {
   }
 
   async unban(body: Body) {
-    await this.requireAdmin();
+    await this.requireStaff();
     const target = this.target(body);
     const { error: authError } = await this.admin.auth.admin.updateUserById(target, { ban_duration: 'none' });
     if (authError) throw new GameError(404, 'Тоглогч олдсонгүй.');
@@ -782,6 +839,18 @@ class AdminTools {
     const { data: profile } = await this.admin.from('profiles').select('display_name').eq('id', target).maybeSingle();
     await this.log('unban', target, profile?.display_name ?? '');
     return { unbanned: true };
+  }
+
+  /** Mafia roles for an admin watching a room (the board game has nothing hidden). */
+  async watch(body: Body) {
+    await this.requireAdmin();
+    const roomCodeValue = code(body);
+    const { data: stored, error } = await this.admin.from('game_states').select('engine').eq('room_code', roomCodeValue).maybeSingle();
+    if (error) throw error;
+    const game = stored?.engine as AnyGame | null;
+    if (!game || isBoard(game)) return { roles: null };
+    const roles = Object.fromEntries(Object.entries(game.privatePlayers).map(([seat, secret]) => [seat, secret.role]));
+    return { roles };
   }
 
   async closeRoom(body: Body) {
@@ -838,6 +907,7 @@ Deno.serve(async (request) => {
       'admin-ban': (value) => tools.ban(value),
       'admin-unban': (value) => tools.unban(value),
       'admin-close-room': (value) => tools.closeRoom(value),
+      'admin-watch': (value) => tools.watch(value),
       create: (value) => server.create(value),
       join: (value) => server.join(value),
       leave: (value) => server.leave(value),
@@ -847,6 +917,7 @@ Deno.serve(async (request) => {
       vote: (value) => server.vote(value),
       verdict: (value) => server.verdict(value),
       'reveal-ready': (value) => server.revealReady(value),
+      done: (value) => server.done(value),
       settings: (value) => server.settings(value),
       tick: (value) => server.tick(value),
       rematch: (value) => server.rematch(value),
